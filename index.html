@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyCMP at PERKESO – IMS552 presentation</title>
+<meta name="claude:search" content="A scrolling web presentation for an IMS552 group project that analyses the Contract Management and Payment System (MyCMP) at PERKESO. Each full-screen section works like a slide, with a page tab, chapter and presenter label, keyboard navigation and a sticky chapter menu. Styled in royal blue and white with curved swooshes, round image frames and dot grids, like a corporate slide deck turned into a website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0a1130);--bg2:light-dark(#e6edfd,#111a45);--card:light-dark(#ffffff,#141e4d);--ink:light-dark(#141b3d,#e8eeff);--mute:light-dark(#4a5578,#aab6e0);--blue:light-dark(#2346b8,#6f93ff);--deep:light-dark(#152585,#3a5be0);--sky:light-dark(#dbe6ff,#22306e);--line:light-dark(#cbd7f5,#2a3878);--good:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#b26a00,#ffc15e);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg2);color:var(--ink);font:18px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;line-height:1.08;margin:0;color:var(--blue)}
+h2{font-size:44px;font-weight:700;margin-bottom:.4em}
+h3{font-size:21px;font-weight:600;margin-bottom:.35em}
+p{margin:0 0 .8em}img{max-width:100%;display:block}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah" style="fill:var(--blue)"/></marker></defs></svg>
+
+<style>
+.view{position:relative;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--bg)}
+.dock{display:flex;align-items:center;gap:8px;padding:4px 12px;background:var(--card);border-top:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font:700 14px Lexend,sans-serif;color:var(--blue);flex:none}
+.brand img{width:24px}
+.chs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chs a{flex:none;font:600 13px Lexend,sans-serif;color:var(--mute);text-decoration:none;padding:6px 11px;border-radius:8px;white-space:nowrap}
+.chs a span{font-weight:500;opacity:.8}
+.chs a.on{background:var(--blue);color:#fff}
+.count{flex:none;font:600 13px Lexend,sans-serif;color:var(--mute);min-width:56px;text-align:center}
+.dock button{flex:none;width:40px;height:36px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer}
+.dock button.pres{width:auto;padding:0 14px;font:700 16px Lexend,sans-serif;background:var(--deep)}
+body.present{grid-template-rows:minmax(0,1fr)}
+body.present .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -6px 24px #0a154033}
+body.present.peek .dock{transform:none}
+body.present.idle{cursor:none}
+.dock button:focus-visible,.chs a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.pg{position:absolute;inset:0;padding:84px 80px 40px;display:none;align-content:center;overflow:hidden;isolation:isolate}
+.pg.on{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.pg>.in{max-width:1780px;width:100%;margin:0 auto;transform-origin:50% 0}
+.pg.fill>.in{position:absolute;left:80px;top:84px;max-width:none;margin:0;transform-origin:0 0}
+.tab{position:absolute;top:34px;left:0;background:var(--deep);color:#fff;font:600 11px Lexend,sans-serif;letter-spacing:.32em;padding:7px 40px 7px 90px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
+.who{position:absolute;top:34px;right:90px;font:600 14px Lexend,sans-serif;color:var(--blue);background:var(--sky);padding:5px 12px;border-radius:8px}
+.dots{width:76px;height:76px;background:radial-gradient(circle,var(--blue) 2.4px,transparent 3px) 0 0/19px 19px;opacity:.8}
+.dots.a{position:absolute;z-index:-1}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 8px 28px #1b2a7a14;border:1px solid var(--line)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.lead{font-size:21px;color:var(--mute);max-width:62ch}
+.pill{display:inline-block;background:var(--blue);color:#fff;font:600 14px Lexend,sans-serif;padding:7px 16px;border-radius:8px;margin-bottom:10px}
+.ring{border-radius:50%;aspect-ratio:1;overflow:hidden;border:12px solid var(--blue);box-shadow:0 0 0 10px var(--card),0 18px 40px #1b2a7a30;background:#fff}
+.ring img{width:100%;height:100%;object-fit:cover}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 30px #1b2a7a22}
+.shot img{width:100%}
+.fig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 28px #1b2a7a14}
+.fig img{width:100%;display:block;max-height:480px;object-fit:contain}
+.dg{width:100%;height:auto;display:block;overflow:visible}
+.dg text{font-family:"Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.dg .n{fill:var(--card);stroke:var(--blue);stroke-width:2}
+.dg .nb{fill:var(--blue)}.dg .nd{fill:var(--deep)}.dg .ns{fill:var(--sky);stroke:none}
+.dg .gy{fill:color-mix(in srgb,var(--mute) 14%,var(--card));stroke:var(--mute)}
+.dg .hl{fill:color-mix(in srgb,#f2b705 24%,var(--card));stroke:#c99a06}
+.dg .or{fill:color-mix(in srgb,#e0702a 20%,var(--card));stroke:#d0661f}
+.dg .gr{fill:color-mix(in srgb,#2e9b62 16%,var(--card));stroke:var(--good)}
+.dg .ai{fill:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.dg .db{fill:var(--sky)}
+.dg .ndash{stroke-dasharray:8 6}
+.dg .grp{fill:color-mix(in srgb,var(--sky) 45%,transparent);stroke:var(--line);stroke-width:2}
+.dg .gi{fill:color-mix(in srgb,#f2b705 9%,transparent)}.dg .gb{fill:color-mix(in srgb,#f2b705 7%,transparent)}
+.dg .w{fill:#fff}.dg .m2{fill:var(--mute)}.dg .lb{fill:var(--mute)}
+.dg .hb{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.dg .hd{fill:var(--blue);font-family:Lexend,sans-serif;font-weight:700}
+.dg .gt{fill:var(--deep);font-family:Lexend,sans-serif;font-weight:700}
+.dg .hb2{font-family:Lexend,sans-serif;font-weight:700;letter-spacing:.02em}
+.dg .it{fill:var(--ink)}.dg .card1{fill:var(--blue);font-weight:800}
+.dg .e{stroke:var(--blue);stroke-width:2.4;fill:none}.dg .ed{stroke-dasharray:8 7}.dg .el{stroke:var(--line);stroke-width:3}
+.dg .ah{fill:var(--blue)}
+.dg .nm{fill:var(--ink);font-weight:700}.dg .el2{stroke:var(--line);stroke-width:2;stroke-dasharray:4 6}
+
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.pts{margin:0;padding-left:20px;display:grid;gap:8px}
+
+.fig{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line)}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.sw{position:absolute;z-index:-1;pointer-events:none}
+ul.t{margin:0;padding-left:1.1em}ul.t li{margin:.25em 0}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+
+.k{font:800 54px/1 Lexend,sans-serif;color:var(--blue)}
+.kl{font-size:15px;color:var(--mute);margin-top:6px}
+.chip{display:inline-block;font:600 13px Lexend,sans-serif;padding:4px 10px;border-radius:8px;background:var(--sky);color:var(--blue)}
+</style>
+
+<main class="view" id="view"><div class="stage" id="stage">
+
+<!-- ============ COVER ============ -->
+<style>
+#cover{background:linear-gradient(120deg,var(--bg) 40%,var(--bg2))}
+#cover h1{font-size:76px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:-.01em}
+#cover .sub{font:700 19px Lexend,sans-serif;text-transform:uppercase;margin:14px 0 26px;color:var(--ink)}
+#cover .meta{display:flex;flex-wrap:wrap;gap:28px;font-size:16px}
+#cover .meta b{display:block;color:var(--blue);font-family:Lexend,sans-serif}
+#cover .ring{max-width:430px;margin-inline:auto;padding:12%;background:#fff}
+#cover .ring img{object-fit:contain}
+</style>
+<section class="pg" id="cover" data-ch="Cover" style="padding-bottom:180px">
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M0 800 C 420 700 760 1000 1440 760 L1440 900 L0 900Z" fill="var(--blue)" opacity=".95"/><path d="M0 850 C 520 760 860 1010 1440 830 L1440 900 L0 900Z" fill="var(--deep)"/><path d="M980 0 C 1180 180 1080 420 1440 520 L1440 0Z" fill="var(--sky)"/></svg>
+  <div class="in split">
+    <div>
+      <span class="chip">IMS552 · Information Systems Management · Group Project</span>
+      <h1 style="margin-top:16px">Contract Management &amp; Payment System</h1>
+      <p class="sub">An information systems analysis of MyCMP at the Social Security Organisation (PERKESO)</p>
+      <div class="meta">
+        <div><b>Prepared by</b>Group CDIM262 · 5 members</div>
+        <div><b>Prepared for</b>Dr Hasnah binti Hashim</div>
+        <div><b>Organisation</b>PERKESO HQ, Menara PERKESO</div>
+      </div>
+    </div>
+    <div style="position:relative"><div class="dots a" style="top:-20px;right:10px"></div><div class="ring"><img src="img/logo.png" alt="PERKESO logo"></div></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<style>
+.mem{display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex:0 1 calc((100% - 36px)/3)}
+.mem h3{font-size:17px;margin:0 0 2px}
+.mem .id{font-size:13px;color:var(--mute)}
+.mem .part{margin-top:6px}
+</style>
+<section class="pg" id="team" data-ch="Team">
+  <div class="tab"></div>
+  <div class="in">
+    <h2>Meet the team</h2>
+    <p class="lead">Each member presents one chapter of the report. Chapter 3 is the longest, so it is split between two presenters.</p>
+    <div id="members" style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px"></div>
+  </div>
+</section>
+
+<!-- ============ CH1 ============ -->
+<style>
+.div{background:var(--blue);color:#fff}
+.div h2{color:#fff;font-size:78px}
+.div .num{font:800 200px/.8 Lexend,sans-serif;color:#ffffff26}
+.div .by{font:600 18px Lexend,sans-serif;background:#ffffff1f;display:inline-block;padding:10px 18px;border-radius:10px;margin-top:10px}
+.div .tab{background:#ffffff26}
+.div .lst{opacity:.9;font-size:17px;margin-top:20px}
+</style>
+<section class="pg div" id="ch1" data-ch="1" data-who="All members">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M1440 0 C 1100 200 1300 520 900 900 L1440 900Z" fill="#ffffff14"/><path d="M1440 120 C 1180 300 1380 600 1080 900 L1440 900Z" fill="#ffffff12"/></svg>
+  <div class="in">
+    <div class="num">01</div>
+    <h2>Introduction</h2>
+    <div class="by" data-by="All members"></div>
+    <p class="lst">Background · Problem statement · Objectives · Scope · Methodology</p>
+  </div>
+</section>
+
+<section class="pg" id="p1a" data-ch="1" data-who="All members">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in split">
+    <div>
+      <h2>Why we studied MyCMP</h2>
+      <p class="lead">PERKESO relies on information systems to protect millions of workers. We interviewed its Strategy and Transformation Division (BST) and found three internal systems: MyCSC, the eBooking System and MyCMP.</p>
+      <div class="card" style="margin-top:18px">
+        <h3>Problem statement</h3>
+        <ul class="t">
+          <li>Contract records once sat in an older, unfriendly system, with meetings and budgets kept outside it.</li>
+          <li>MyCMP was built in-house to centralise contracts, ICT panels, work orders and invoice claims for ICT and BST.</li>
+          <li>Still in pilot: some records don’t show to other users, faulty records can’t be deleted, no link to Finance yet, remote access needs a VPN, and invoices from panels come in different formats.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="card"><span class="pill">Selected system</span><h3>MyCMP</h3><p style="margin:0">Contract and managed-services management, analysed in depth.</p></div>
+      <div class="card"><span class="pill" style="background:var(--deep)">Supporting systems</span><h3>MyCSC &amp; eBooking</h3><p style="margin:0">Described briefly as part of PERKESO’s IS environment.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.obj{counter-reset:o;display:grid;gap:10px}
+.obj div{counter-increment:o;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.obj div::before{content:counter(o);flex:none;width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px Lexend,sans-serif}
+.meth{display:grid;gap:12px}
+.meth .card{padding:14px 18px}
+.meth h3{font-size:18px}
+.meth p{margin:0;font-size:16px;color:var(--mute)}
+</style>
+<section class="pg" id="p1b" data-ch="1" data-who="All members">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in split" style="align-items:start">
+    <div>
+      <h2>Objectives</h2>
+      <div class="obj">
+        <div>Describe PERKESO’s background, structure, data and IS environment.</div>
+        <div>Classify PERKESO’s information systems using established IS categories.</div>
+        <div>Analyse MyCMP: background, functions, components, activities and configuration.</div>
+        <div>Evaluate MyCMP’s problems, performance and SWOT.</div>
+        <div>Propose, evaluate and recommend alternatives with an action plan.</div>
+      </div>
+    </div>
+    <div>
+      <h2>How we did it</h2>
+      <div class="meth">
+        <div class="card"><h3>Semi-structured interview</h3><p>Menara PERKESO, 2 December 2026, with an officer from BST.</p></div>
+        <div class="card"><h3>Observation of system screens</h3><p>MyCMP, MyCSC and eBooking screens, shown and photographed with permission. No live data accessed.</p></div>
+        <div class="card"><h3>Document analysis</h3><p>PERKESO website, annual report, organisation chart and public guides.</p></div>
+        <div class="card"><h3>Literature review</h3><p>IS textbooks and articles on IS components, classification and IS success.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CH2 ============ -->
+<section class="pg div" id="ch2" data-ch="2" data-who="Asma">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M1440 0 C 1100 200 1300 520 900 900 L1440 900Z" fill="#ffffff14"/><path d="M1440 120 C 1180 300 1380 600 1080 900 L1440 900Z" fill="#ffffff12"/></svg>
+  <div class="in">
+    <div class="num">02</div>
+    <h2>Organisation background &amp; IS environment</h2>
+    <div class="by" data-by="Asma"></div>
+    <p class="lst">Profile · Vision &amp; mission · Structure · Functional areas · Data · Information systems · Classification</p>
+  </div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin-top:22px}
+.facts .card{padding:16px 18px}
+</style>
+<section class="pg" id="p2a" data-ch="2" data-who="Asma">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in split">
+    <div>
+      <h2>PERKESO at a glance</h2>
+      <p class="lead">Pertubuhan Keselamatan Sosial (PERKESO), also known as SOCSO, is a statutory body under the Ministry of Human Resources. It protects workers through pooled resources, shared risk and income replacement.</p>
+      <div class="facts">
+        <div class="card"><div class="k">1969</div><div class="kl">Employees’ Social Security Act (Act 4)</div></div>
+        <div class="card"><div class="k">1985</div><div class="kl">Became a statutory body (1 July)</div></div>
+        <div class="card"><div class="k">54</div><div class="kl">Offices nationwide, including HQ (2020)</div></div>
+        <div class="card"><div class="k">4</div><div class="kl">Acts, rebranded as LINDUNG in Aug 2025</div></div>
+      </div>
+    </div>
+    <div style="position:relative;max-width:440px;margin-inline:auto;width:100%">
+      <div class="ring" style="padding:14%"><img src="img/logo.png" alt="PERKESO logo" style="object-fit:contain"></div>
+      <div class="dots a" style="bottom:-10px;left:-14px"></div>
+      <p class="cap" style="text-align:center;margin-top:18px">HQ: Menara PERKESO, 281 Jalan Ampang, Kuala Lumpur</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.vm{display:grid;gap:16px}
+.vm .card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.vm .lab{font:700 15px Lexend,sans-serif;color:#fff;background:var(--blue);border-radius:10px;padding:10px;text-align:center}
+.vm q{font:600 23px/1.3 Lexend,sans-serif;color:var(--ink)}
+.vm .obj{margin:0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-size:16px}.vm .obj li:last-child{grid-column:1/-1}
+
+</style>
+<section class="pg" id="p2b" data-ch="2" data-who="Asma">
+  <div class="tab"></div><div class="who"></div><div class="dots a" style="top:110px;right:6%"></div>
+  <div class="in">
+    <h2>Vision, mission &amp; objectives</h2>
+    <div class="vm">
+      <div class="card"><div class="lab">Vision</div><q>A Leading and Dynamic Social Security Provider</q></div>
+      <div class="card"><div class="lab">Mission</div><q>To build an inclusive and resilient social security system to protect well-being and promote sustainable development for all</q></div>
+      <div class="card"><div class="lab">Objectives &amp; goals</div><ul class="obj"><li>Administer and enforce the four social security Acts</li><li>Ensure the sustainability of social security funds</li><li>Expand an inclusive social security network</li><li>Promote prevention, safety and rehabilitation</li><li>Deliver quality, efficient services through digitalised operations, in line with the <i>prihatin</i> (caring) concept</li></ul></div>
+      <div class="card"><div class="lab">Motto</div><q>PERKESO itu Prihatin, Prihatin itu PERKESO</q></div>
+    </div>
+    <p class="lead" style="margin-top:20px">Back-office systems support these objectives: MyCMP keeps ICT spending traceable, MyCSC keeps public-facing systems running and eBooking saves staff time.</p>
+  </div>
+</section>
+
+<section class="pg" id="p2c" data-ch="2" data-who="Asma">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Organisation structure</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 546" role="img" aria-label="PERKESO organisation chart with BST and ICT highlighted" xmlns="http://www.w3.org/2000/svg"><rect x="100" y="6" width="340" height="76" rx="14" class="n gy"/><text x="270.0" y="38.0" font-size="20" text-anchor="middle" class="">Minister of</text><text x="270.0" y="63.6" font-size="20" text-anchor="middle" class="">Human Resources</text><rect x="530" y="6" width="340" height="76" rx="14" class="nd"/><text x="700.0" y="51.8" font-size="23" text-anchor="middle" class="w" font-weight="700">PERKESO Board</text><rect x="960" y="6" width="340" height="76" rx="14" class="nd"/><text x="1130.0" y="37.7" font-size="21" text-anchor="middle" class="w">Group Chief</text><text x="1130.0" y="64.6" font-size="21" text-anchor="middle" class="w">Executive Officer</text><path d="M440,44 L528,44" class="e" marker-end="url(#ah)"/><path d="M870,44 L958,44" class="e" marker-end="url(#ah)"/><path d="M1130,82 L1130,114 L350,114 L350,146" class="e" marker-end="url(#ah)"/><path d="M1050,114 L1050,146" class="e" marker-end="url(#ah)"/><rect x="180" y="148" width="340" height="78" rx="14" class="nb"/><text x="350.0" y="181.0" font-size="20" text-anchor="middle" class="w" font-weight="700">Deputy Chief Executive</text><text x="350.0" y="206.6" font-size="20" text-anchor="middle" class="w">Operations</text><rect x="880" y="148" width="340" height="78" rx="14" class="nb"/><text x="1050.0" y="181.0" font-size="20" text-anchor="middle" class="w" font-weight="700">Deputy Chief Executive</text><text x="1050.0" y="206.6" font-size="20" text-anchor="middle" class="w">Corporate</text><path d="M350.0,226 L350.0,246" class="e"/><path d="M182,246 L518,246" class="e"/><path d="M182,246 L182,264" class="e" marker-end="url(#ah)"/><rect x="22" y="266" width="320" height="76" rx="14" class="n"/><text x="182.0" y="310.8" font-size="20" text-anchor="middle" class="">Contribution</text><path d="M518,246 L518,264" class="e" marker-end="url(#ah)"/><rect x="358" y="266" width="320" height="76" rx="14" class="n"/><text x="518.0" y="310.8" font-size="20" text-anchor="middle" class="">Benefits</text><rect x="22" y="356" width="320" height="76" rx="14" class="n"/><text x="182.0" y="400.8" font-size="20" text-anchor="middle" class="">Enforcement</text><rect x="358" y="356" width="320" height="76" rx="14" class="n"/><text x="518.0" y="400.8" font-size="20" text-anchor="middle" class="">EIS Office</text><rect x="22" y="446" width="320" height="76" rx="14" class="n"/><text x="182.0" y="478.0" font-size="20" text-anchor="middle" class="">Prevention, Medical</text><text x="182.0" y="503.6" font-size="20" text-anchor="middle" class="">&amp; Rehabilitation</text><rect x="358" y="446" width="320" height="76" rx="14" class="n"/><text x="518.0" y="478.0" font-size="20" text-anchor="middle" class="">State &amp; Branch</text><text x="518.0" y="503.6" font-size="20" text-anchor="middle" class="">Offices</text><path d="M1050.0,226 L1050.0,246" class="e"/><path d="M882,246 L1218,246" class="e"/><path d="M882,246 L882,264" class="e" marker-end="url(#ah)"/><rect x="722" y="266" width="320" height="76" rx="14" class="n hl"/><text x="882.0" y="298.0" font-size="20" text-anchor="middle" class="" font-weight="700">Strategy &amp;</text><text x="882.0" y="323.6" font-size="20" text-anchor="middle" class="">Transformation (BST)</text><path d="M1218,246 L1218,264" class="e" marker-end="url(#ah)"/><rect x="1058" y="266" width="320" height="76" rx="14" class="n hl"/><text x="1218.0" y="310.8" font-size="20" text-anchor="middle" class="" font-weight="700">ICT Division</text><rect x="722" y="356" width="320" height="76" rx="14" class="n"/><text x="882.0" y="400.8" font-size="20" text-anchor="middle" class="">Finance</text><rect x="1058" y="356" width="320" height="76" rx="14" class="n"/><text x="1218.0" y="400.8" font-size="20" text-anchor="middle" class="">Procurement</text><rect x="722" y="446" width="320" height="76" rx="14" class="n"/><text x="882.0" y="478.0" font-size="20" text-anchor="middle" class="">Human Resource</text><text x="882.0" y="503.6" font-size="20" text-anchor="middle" class="">Management</text><rect x="1058" y="446" width="320" height="76" rx="14" class="n"/><text x="1218.0" y="478.0" font-size="20" text-anchor="middle" class="">Communication &amp;</text><text x="1218.0" y="503.6" font-size="20" text-anchor="middle" class="">Corporate Affairs</text></svg></div>
+    <p class="cap">Highlighted: <b>BST</b> and <b>ICT</b> own MyCMP (one division until recently); the ERM unit sits under BST. Chart confirmed as current by the interviewee (2026).</p>
+  </div>
+</section>
+
+<style>
+.dv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.dv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.dv b{display:block;font-family:Lexend,sans-serif;color:var(--blue);font-size:16px}
+.sens{display:grid;gap:8px}
+.sens .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar{height:12px;border-radius:99px;background:var(--sky);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+</style>
+<section class="pg" id="p2d" data-ch="2" data-who="Asma">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in split" style="align-items:start">
+    <div>
+      <h2>Functional areas</h2>
+      <div class="dv">
+        <div><b>Contribution</b>Registers employers and employees; collects contributions</div>
+        <div><b>Benefits</b>Processes injury, invalidity and death claims</div>
+        <div><b>Enforcement</b>Inspects employers; acts on late payment</div>
+        <div><b>EIS Office</b>Job-loss benefits and MYFutureJobs</div>
+        <div><b>BST</b>Strategy, transformation, managed services (ERM)</div>
+        <div><b>ICT</b>Systems, networks and the MyCSC helpdesk</div>
+        <div><b>Finance &amp; Procurement</b>Budgets, payments, tenders, supplier panels</div>
+        <div><b>State &amp; branch offices</b>Front-line counter services</div>
+      </div>
+    </div>
+    <div>
+      <h2>Data &amp; sensitivity</h2>
+      <div class="card sens" id="sens"></div>
+      <p class="cap">Login pages link to a Personal Data Protection notice, and internal screens carry a user watermark.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sys .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sys .card img{aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:#fff}
+.sys .card div{padding:16px 18px}
+.sys .card p{font-size:15.5px;margin:0}
+.sys .sel{border:3px solid var(--blue)}
+.pub{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center;font-size:15px;color:var(--mute)}
+</style>
+<section class="pg" id="p2e" data-ch="2" data-who="Asma">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Three internal systems we found</h2>
+    <div class="sys">
+      <div class="card"><img src="img/mycsc_login.jpg" alt="MyCSC login page"><div><span class="chip">Customer Service Center</span><h3 style="margin-top:8px">MyCSC</h3><p>Centralised helpdesk for system, hardware and app issues. Tickets move through three support layers; staff check status; vendors are notified. Built in-house, usable on any network.</p></div></div>
+      <div class="card"><img src="img/ebooking_login.jpg" alt="eBooking System login page"><div><span class="chip">HQ only</span><h3 style="margin-top:8px">eBooking System</h3><p>Books meeting rooms at Menara PERKESO, with status approved or KIV. Staff no longer phone the chief clerk on each floor to check availability.</p></div></div>
+      <div class="card sel"><img src="img/mycmp_screen.jpg" alt="MyCMP new managed-services application screen"><div><span class="chip" style="background:var(--blue);color:#fff">Selected system</span><h3 style="margin-top:8px">MyCMP</h3><p>Records ICT supplier contracts, panels, work orders, invoices and managed-services applications for ICT and BST.</p></div></div>
+    </div>
+    <div class="pub">Public-facing systems from documents: <span class="chip">ASSIST Portal</span><span class="chip">PRIHATIN App</span><span class="chip">MYFutureJobs</span></div>
+  </div>
+</section>
+
+<style>
+.cls{display:grid;gap:10px}
+.cls .r{display:grid;grid-template-columns:170px 150px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.cls .r b{font-family:Lexend,sans-serif;color:var(--ink)}
+.cls .ty{font:700 15px Lexend,sans-serif;color:#fff;background:var(--blue);border-radius:8px;padding:6px 10px;text-align:center}
+
+</style>
+<section class="pg" id="p2f" data-ch="2" data-who="Asma">
+  <div class="tab"></div><div class="who"></div><div class="dots a" style="top:120px;right:5%"></div>
+  <div class="in">
+    <h2>Information systems &amp; their types</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 556" role="img" aria-label="PERKESO systems by user group, with system type" xmlns="http://www.w3.org/2000/svg"><rect x="400" y="6" width="990" height="250" rx="18" class="grp"/><text x="424" y="40.0" font-size="19" text-anchor="start" class="gt">Public-facing systems · from documents</text><rect x="400" y="284" width="990" height="266" rx="18" class="grp gi"/><text x="424" y="318.0" font-size="19" text-anchor="start" class="gt">Internal systems · from the interview</text><rect x="10" y="50" width="250" height="70" rx="14" class="ns"/><text x="135.0" y="92.1" font-size="21" text-anchor="middle" class="">Employers</text><rect x="10" y="150" width="250" height="70" rx="14" class="ns"/><text x="135.0" y="192.1" font-size="21" text-anchor="middle" class="">Insured persons</text><rect x="10" y="300" width="250" height="70" rx="14" class="ns"/><text x="135.0" y="342.1" font-size="21" text-anchor="middle" class="">ICT panel vendors</text><rect x="10" y="440" width="250" height="70" rx="14" class="ns"/><text x="135.0" y="482.1" font-size="21" text-anchor="middle" class="">PERKESO staff</text><rect x="440" y="58" width="920" height="56" rx="12" class="n"/><text x="462" y="94.0" font-size="22" text-anchor="start" class="nm">ASSIST Portal</text><rect x="680" y="70" width="76" height="32" rx="8" class="nb"/><text x="718.0" y="92" font-size="17" text-anchor="middle" class="w hb2">TPS</text><text x="820" y="93.0" font-size="19" text-anchor="start" class="m2">Self-service for employers and insured (G2B)</text><rect x="440" y="122" width="920" height="56" rx="12" class="n"/><text x="462" y="158.0" font-size="22" text-anchor="start" class="nm">PRIHATIN App</text><rect x="680" y="134" width="76" height="32" rx="8" class="nb"/><text x="718.0" y="156" font-size="17" text-anchor="middle" class="w hb2">TPS</text><text x="820" y="157.0" font-size="19" text-anchor="start" class="m2">Mobile channel for insured persons</text><rect x="440" y="186" width="920" height="56" rx="12" class="n"/><text x="462" y="222.0" font-size="22" text-anchor="start" class="nm">MYFutureJobs</text><rect x="680" y="198" width="76" height="32" rx="8" class="nb"/><text x="718.0" y="220" font-size="17" text-anchor="middle" class="w hb2">DSS</text><text x="820" y="221.0" font-size="19" text-anchor="start" class="m2">AI job matching, labour-market data</text><rect x="440" y="338" width="920" height="56" rx="12" class="n hl"/><text x="462" y="374.0" font-size="22" text-anchor="start" class="nm">MyCMP</text><rect x="680" y="350" width="110" height="32" rx="8" class="nb"/><text x="735.0" y="372" font-size="17" text-anchor="middle" class="w hb2">TPS · MIS</text><text x="820" y="373.0" font-size="19" text-anchor="start" class="m2">Contracts, panels, payments; dashboards</text><rect x="440" y="406" width="920" height="56" rx="12" class="n"/><text x="462" y="442.0" font-size="22" text-anchor="start" class="nm">MyCSC</text><rect x="680" y="418" width="76" height="32" rx="8" class="nb"/><text x="718.0" y="440" font-size="17" text-anchor="middle" class="w hb2">TPS</text><text x="820" y="441.0" font-size="19" text-anchor="start" class="m2">IT helpdesk tickets with vendors</text><rect x="440" y="474" width="920" height="56" rx="12" class="n"/><text x="462" y="510.0" font-size="22" text-anchor="start" class="nm">eBooking</text><rect x="680" y="486" width="76" height="32" rx="8" class="nb"/><text x="718.0" y="508" font-size="17" text-anchor="middle" class="w hb2">OAS</text><text x="820" y="509.0" font-size="19" text-anchor="start" class="m2">Meeting-room booking at HQ only</text><path d="M260,85 C350,85 350,86 438,86" class="e" marker-end="url(#ah)"/><path d="M260,85 C350,85 350,150 438,150" class="e" marker-end="url(#ah)"/><path d="M260,185 C350,185 350,150 438,150" class="e" marker-end="url(#ah)"/><path d="M260,185 C350,185 350,214 438,214" class="e" marker-end="url(#ah)"/><path d="M260,475 C350,475 350,366 438,366" class="e" marker-end="url(#ah)"/><path d="M260,475 C350,475 350,434 438,434" class="e" marker-end="url(#ah)"/><path d="M260,475 C350,475 350,502 438,502" class="e" marker-end="url(#ah)"/><path d="M260,335 C350,335 350,425 438,425" class="e ed" marker-end="url(#ah)"/><text x="272" y="286.0" font-size="16" text-anchor="start" class="lb">notified of tickets</text></svg></div>
+    <p class="cap">TPS: transaction processing · MIS: management information · OAS: office automation · DSS: decision support. MyCMP is not a full ERP yet, because Finance is not integrated.</p>
+  </div>
+</section>
+
+<!-- ============ CH3 ============ -->
+<section class="pg div" id="ch3" data-ch="3" data-who="Amer &amp; Azwa">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M1440 0 C 1100 200 1300 520 900 900 L1440 900Z" fill="#ffffff14"/><path d="M1440 120 C 1180 300 1380 600 1080 900 L1440 900Z" fill="#ffffff12"/></svg>
+  <div class="in">
+    <div class="num">03</div>
+    <h2>Detailed analysis of MyCMP</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><div class="by" data-by="Amer"></div><div class="by" data-by="Azwa"></div></div>
+    <p class="lst"><b>Amer:</b> background · modules · user roles · workflow &nbsp;|&nbsp; <b>Azwa:</b> components · activities · configuration · front-end &amp; back-end · data model</p>
+  </div>
+</section>
+
+<section class="pg" id="p3a" data-ch="3" data-who="Amer">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in split">
+    <div>
+      <h2>MyCMP at a glance</h2>
+      <p class="lead">Contract Management &amp; Payment System. Built in-house by the ICT Division to replace an unfriendly contract register, it now holds everything about a contract in one place.</p>
+      <div class="facts">
+        <div class="card"><div class="k">~20</div><div class="kl">Users in BST and ICT</div></div>
+        <div class="card"><div class="k">62</div><div class="kl">ICT panel contracts recorded</div></div>
+        <div class="card"><div class="k">~25</div><div class="kl">Contracts still active</div></div>
+        <div class="card"><div class="k">VM</div><div class="kl">Hosted in PERKESO’s data centre</div></div>
+      </div>
+      <p class="cap" style="margin-top:14px">Pilot stage · intranet only · VPN for work from home · owned jointly by BST and ICT</p>
+    </div>
+    <div style="position:relative;max-width:420px;margin-inline:auto;width:100%">
+      <div class="ring"><img src="img/mycmp_login.jpg" alt="MyCMP login page" style="object-position:center 30%"></div>
+      <div class="dots a" style="top:-14px;right:-6px"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.mods .card h3{display:flex;justify-content:space-between;align-items:center}
+.mods ul{list-style:none;margin:0;padding:0}
+.mods li{padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
+.mods li b{font-family:Lexend,sans-serif;color:var(--blue);font-weight:600}
+</style>
+<section class="pg" id="p3b" data-ch="3" data-who="Amer">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Modules</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 446" role="img" aria-label="MyCMP modules: Work Basket, Kontrak and Managed Services with sub-modules" xmlns="http://www.w3.org/2000/svg"><rect x="540" y="4" width="320" height="72" rx="14" class="nd"/><text x="700.0" y="49.5" font-size="28" text-anchor="middle" class="w" font-weight="700">MyCMP</text><path d="M700,76 L700,104" class="e"/><path d="M150,104 L1110,104" class="e"/><path d="M150,104 L150,122" class="e" marker-end="url(#ah)"/><path d="M520,104 L520,122" class="e" marker-end="url(#ah)"/><path d="M1110,104 L1110,122" class="e" marker-end="url(#ah)"/><rect x="30" y="124" width="240" height="68" rx="14" class="n hl"/><text x="150.0" y="165.8" font-size="23" text-anchor="middle" class="" font-weight="700">Work Basket</text><text x="150" y="236.0" font-size="19" text-anchor="middle" class="lb">every user&#x27;s tasks</text><text x="150" y="258.8" font-size="19" text-anchor="middle" class="lb">waiting for action</text><rect x="380" y="124" width="280" height="68" rx="14" class="nb"/><text x="520.0" y="165.5" font-size="22" text-anchor="middle" class="w" font-weight="700">Kontrak · Contracts</text><rect x="940" y="124" width="340" height="68" rx="14" class="nb"/><text x="1110.0" y="165.5" font-size="22" text-anchor="middle" class="w" font-weight="700">Managed Services</text><path d="M520,192 L520,208" class="e"/><path d="M395.0,208 L645.0,208" class="e"/><path d="M395.0,208 L395.0,222" class="e" marker-end="url(#ah)"/><rect x="277.0" y="224" width="236" height="64" rx="10" class="n"/><text x="395.0" y="252.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Dashboard</text><text x="395.0" y="274.2" font-size="16" text-anchor="middle" class="m2">ICT &amp; BST contracts</text><path d="M645.0,208 L645.0,222" class="e" marker-end="url(#ah)"/><rect x="527.0" y="224" width="236" height="64" rx="10" class="n"/><text x="645.0" y="252.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Kontrak</text><text x="645.0" y="274.2" font-size="16" text-anchor="middle" class="m2">register, duplicate</text><rect x="277.0" y="298" width="236" height="64" rx="10" class="n"/><text x="395.0" y="326.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">SubKontrak</text><text x="395.0" y="348.2" font-size="16" text-anchor="middle" class="m2">work orders</text><rect x="527.0" y="298" width="236" height="64" rx="10" class="n"/><text x="645.0" y="326.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Mesyuarat</text><text x="645.0" y="348.2" font-size="16" text-anchor="middle" class="m2">meetings</text><rect x="277.0" y="372" width="236" height="64" rx="10" class="n"/><text x="395.0" y="400.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Bajet</text><text x="395.0" y="422.2" font-size="16" text-anchor="middle" class="m2">budget</text><path d="M1110,192 L1110,208" class="e"/><path d="M972.0,208 L1248.0,208" class="e"/><path d="M972.0,208 L972.0,222" class="e" marker-end="url(#ah)"/><rect x="841.0" y="224" width="262" height="64" rx="10" class="n"/><text x="972.0" y="252.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">MS Dashboard</text><text x="972.0" y="274.2" font-size="16" text-anchor="middle" class="m2">applications</text><path d="M1248.0,208 L1248.0,222" class="e" marker-end="url(#ah)"/><rect x="1117.0" y="224" width="262" height="64" rx="10" class="n"/><text x="1248.0" y="252.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">MS Admin</text><text x="1248.0" y="274.2" font-size="16" text-anchor="middle" class="m2">ERM settings</text><rect x="841.0" y="298" width="262" height="64" rx="10" class="n"/><text x="972.0" y="326.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Pengurusan Panel</text><text x="972.0" y="348.2" font-size="16" text-anchor="middle" class="m2">ICT panels</text><rect x="1117.0" y="298" width="262" height="64" rx="10" class="n"/><text x="1248.0" y="326.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Pengurusan Sumber</text><text x="1248.0" y="348.2" font-size="16" text-anchor="middle" class="m2">outsourced staff</text><rect x="841.0" y="372" width="262" height="64" rx="10" class="n"/><text x="972.0" y="400.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Permohonan MS</text><text x="972.0" y="422.2" font-size="16" text-anchor="middle" class="m2">apply for resources</text><rect x="1117.0" y="372" width="262" height="64" rx="10" class="n"/><text x="1248.0" y="400.6" font-size="20" text-anchor="middle" class="nm" font-weight="700">Pelanjutan</text><text x="1248.0" y="422.2" font-size="16" text-anchor="middle" class="m2">extensions</text></svg></div>
+    <p class="cap">Menu names are in Malay, as they appear on the screens.</p>
+  </div>
+</section>
+
+<style>
+.roles{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--card);border-radius:14px;overflow:hidden}
+.roles th{background:var(--blue);color:#fff;font:600 14px Lexend,sans-serif;padding:10px;text-align:center}
+.roles th:first-child,.roles td:first-child{text-align:left}
+.roles td{padding:9px 10px;border-top:1px solid var(--line);text-align:center}
+.yes{color:var(--good);font-weight:800}.no{color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+<section class="pg" id="p3c" data-ch="3" data-who="Amer">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in split" style="align-items:start">
+    <div>
+      <h2>Access follows the role</h2>
+      <p class="lead">Menus depend on the role a user is given, not their department. An MS applicant from any department sees only applicant menus; the ERM unit sees much more.</p>
+      <div class="scroll"><table class="roles" id="roles"></table></div>
+    </div>
+    <div class="pair">
+      <div class="shot"><img src="img/mycmp_admin.jpg" alt="Administrator view with Kontrak menu"><p class="cap" style="padding:6px 10px;margin:0">Administrator view</p></div>
+      <div class="shot"><img src="img/mycmp_applicant.jpg" alt="Managed-services applicant view"><p class="cap" style="padding:6px 10px;margin:0">MS applicant view</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px;position:relative}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;position:relative}
+.flow div b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:var(--blue);color:#fff;font:700 17px Lexend,sans-serif}
+.flow h3{font-size:16px;margin-bottom:6px}
+.flow p{font-size:13.5px;color:var(--mute);margin:0}
+.flow .hi{border:2px solid var(--blue);background:var(--sky)}
+.loop{margin-top:16px;display:flex;gap:12px;align-items:center;background:var(--card);border:2px dashed var(--blue);border-radius:14px;padding:12px 16px;font-size:16px}
+
+</style>
+<section class="pg" id="p3d" data-ch="3" data-who="Amer">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>From application to payment</h2>
+    <p class="lead">A managed-services request goes through seven stages.</p>
+    <div class="flow" id="flow"></div>
+    <div class="loop"><span class="pill" style="margin:0;flex:none">Query loop</span><span>The applicant, the reviewer (penyemak) and the ERM unit can raise queries in the system. ERM recommends to the Approval Committee only once it is satisfied.</span></div>
+  </div>
+</section>
+
+<style>
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.comp .card{padding:16px 18px}
+.comp h3{font-size:18px}
+.comp p{font-size:15px;margin:0;color:var(--mute)}
+</style>
+<section class="pg" id="p3e" data-ch="3" data-who="Azwa">
+  <div class="tab"></div><div class="who"></div><div class="dots a" style="top:110px;right:5%"></div>
+  <div class="in">
+    <h2>IS components of MyCMP</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 560" role="img" aria-label="Six IS components of MyCMP around the system" xmlns="http://www.w3.org/2000/svg"><path d="M700,280 L700,78" class="e el"/><path d="M700,280 L214,154" class="e el"/><path d="M700,280 L1186,154" class="e el"/><path d="M700,280 L214,406" class="e el"/><path d="M700,280 L1186,406" class="e el"/><path d="M700,280 L700,482" class="e el"/><circle cx="700" cy="280" r="104" class="nd"/><text x="700" y="292.9" font-size="38" text-anchor="middle" class="w" font-weight="700">MyCMP</text><rect x="500" y="2" width="400" height="152" rx="16" class="n"/><text x="700" y="42.0" font-size="22" text-anchor="middle" class="hd">PEOPLE</text><text x="700" y="81.2" font-size="20" text-anchor="middle" class="m2">~20 users in BST &amp; ICT</text><text x="700" y="106.8" font-size="20" text-anchor="middle" class="m2">ERM unit, management</text><text x="700" y="132.4" font-size="20" text-anchor="middle" class="m2">developers, panel vendors</text><rect x="14" y="78" width="400" height="152" rx="16" class="n"/><text x="214" y="118.0" font-size="22" text-anchor="middle" class="hd">NETWORK &amp; SECURITY</text><text x="214" y="157.2" font-size="20" text-anchor="middle" class="m2">Intranet only; VPN for WFH</text><text x="214" y="182.8" font-size="20" text-anchor="middle" class="m2">Role-based access</text><text x="214" y="208.4" font-size="20" text-anchor="middle" class="m2">Screen watermark</text><rect x="986" y="78" width="400" height="152" rx="16" class="n"/><text x="1186" y="118.0" font-size="22" text-anchor="middle" class="hd">PROCEDURES</text><text x="1186" y="157.2" font-size="20" text-anchor="middle" class="m2">MS application, ERM review</text><text x="1186" y="182.8" font-size="20" text-anchor="middle" class="m2">Work Order, panel renewal</text><text x="1186" y="208.4" font-size="20" text-anchor="middle" class="m2">Invoice claim</text><rect x="14" y="330" width="400" height="152" rx="16" class="n"/><text x="214" y="370.0" font-size="22" text-anchor="middle" class="hd">SOFTWARE</text><text x="214" y="409.2" font-size="20" text-anchor="middle" class="m2">In-house web application</text><text x="214" y="434.8" font-size="20" text-anchor="middle" class="m2">Browser, Jodit editor</text><text x="214" y="460.4" font-size="20" text-anchor="middle" class="m2">PDF generation</text><rect x="986" y="330" width="400" height="152" rx="16" class="n"/><text x="1186" y="370.0" font-size="22" text-anchor="middle" class="hd">DATA</text><text x="1186" y="409.2" font-size="20" text-anchor="middle" class="m2">Contracts, panels, work orders</text><text x="1186" y="434.8" font-size="20" text-anchor="middle" class="m2">Budgets, invoices, meetings</text><text x="1186" y="460.4" font-size="20" text-anchor="middle" class="m2">Rate cards</text><rect x="500" y="406" width="400" height="152" rx="16" class="n"/><text x="700" y="446.0" font-size="22" text-anchor="middle" class="hd">HARDWARE</text><text x="700" y="485.2" font-size="20" text-anchor="middle" class="m2">Staff PCs and laptops</text><text x="700" y="510.8" font-size="20" text-anchor="middle" class="m2">Virtual machine (VM)</text><text x="700" y="536.4" font-size="20" text-anchor="middle" class="m2">in the data centre</text></svg></div>
+    
+  </div>
+</section>
+
+<style>
+.ipo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.ipo .card{border-top:6px solid var(--blue)}
+.ipo .card.p{border-top-color:var(--deep);background:var(--sky)}
+.ipo ul{font-size:15px}
+.ipo2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.ipo2 .card{padding:14px 16px;font-size:15px}
+.ipo2 b{font-family:Lexend,sans-serif;color:var(--blue);display:block}
+
+</style>
+<section class="pg" id="p3f" data-ch="3" data-who="Azwa">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Input, processing, output</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 550" role="img" aria-label="Input, processing, output model of MyCMP with control, storage and feedback" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="140" width="320" height="270" rx="16" class="n"/><text x="166.0" y="180.0" font-size="23" text-anchor="middle" class="hd">INPUT</text><text x="26" y="224.0" font-size="19" text-anchor="start" class="it">• Five-step MS application</text><text x="26" y="259.0" font-size="19" text-anchor="start" class="it">• Contracts, sub-contracts</text><text x="26" y="294.0" font-size="19" text-anchor="start" class="it">• Panel registration</text><text x="26" y="329.0" font-size="19" text-anchor="start" class="it">• Budgets and meetings</text><text x="26" y="364.0" font-size="19" text-anchor="start" class="it">• Invoices</text><rect x="390" y="128" width="370" height="296" rx="16" class="n hl"/><text x="575.0" y="168.0" font-size="23" text-anchor="middle" class="hd">PROCESSING</text><text x="410" y="212.0" font-size="19" text-anchor="start" class="it">• Validate mandatory fields</text><text x="410" y="247.0" font-size="19" text-anchor="start" class="it">• Duplicate check and copy</text><text x="410" y="282.0" font-size="19" text-anchor="start" class="it">• Route to reviewer &amp; ERM</text><text x="410" y="317.0" font-size="19" text-anchor="start" class="it">• Recommend, then approve</text><text x="410" y="352.0" font-size="19" text-anchor="start" class="it">• Generate Work Order</text><text x="410" y="387.0" font-size="19" text-anchor="start" class="it">• Compare claims with budget</text><rect x="824" y="140" width="300" height="270" rx="16" class="n"/><text x="974.0" y="180.0" font-size="23" text-anchor="middle" class="hd">OUTPUT</text><text x="844" y="224.0" font-size="19" text-anchor="start" class="it">• Application status</text><text x="844" y="259.0" font-size="19" text-anchor="start" class="it">• Work Orders</text><text x="844" y="294.0" font-size="19" text-anchor="start" class="it">• Dashboards</text><text x="844" y="329.0" font-size="19" text-anchor="start" class="it">• Payment status</text><text x="844" y="364.0" font-size="19" text-anchor="start" class="it">• PDF records</text><rect x="1184" y="170" width="210" height="210" rx="16" class="n gr"/><text x="1289.0" y="210.0" font-size="23" text-anchor="middle" class="hd">FEEDBACK</text><text x="1204" y="254.0" font-size="19" text-anchor="start" class="it">• Users&#x27; ideas</text><text x="1204" y="289.0" font-size="19" text-anchor="start" class="it">• Bug reports</text><text x="1204" y="324.0" font-size="19" text-anchor="start" class="it">• → Save Draft</text><rect x="390" y="4" width="370" height="96" rx="14" class="n or"/><text x="575.0" y="37.7" font-size="22" text-anchor="middle" class="hd" font-weight="700">CONTROL</text><text x="575.0" y="61.0" font-size="17" text-anchor="middle" class="">Role-based access · ERM approval</text><text x="575.0" y="82.7" font-size="17" text-anchor="middle" class="">watermark · intranet / VPN</text><path class="n db" d="M445,465 A130.0,15 0 0 1 705,465 V531 A130.0,15 0 0 1 445,531 Z"/><path class="n db" d="M445,465 A130.0,15 0 0 0 705,465" style="fill:none"/><text x="575.0" y="501.0" font-size="21" text-anchor="middle" class="" font-weight="700">STORAGE</text><text x="575.0" y="525.9" font-size="19" text-anchor="middle" class="">MyCMP database</text><path d="M326,275 L388,275" class="e" marker-end="url(#ah)"/><path d="M760,275 L822,275" class="e" marker-end="url(#ah)"/><path d="M1124,275 L1182,275" class="e ed" marker-end="url(#ah)"/><path d="M575,100 L575,126" class="e ed" marker-end="url(#ah)"/><path d="M575,426 L575,448" class="e" marker-end="url(#ah)" marker-start="url(#ah)"/></svg></div>
+    <p class="cap">Feedback from pilot users led to Save Draft, the duplicate check and the Duplicate button.</p>
+  </div>
+</section>
+
+<section class="pg" id="p3g" data-ch="3" data-who="Azwa">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Data flow &amp; configuration</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 546" role="img" aria-label="Context diagram of MyCMP and its technical configuration" xmlns="http://www.w3.org/2000/svg"><text x="10" y="28.0" font-size="21" text-anchor="start" class="gt">Data flow · DFD level 0</text><line x1="722" y1="10" x2="722" y2="540" class="el2"/><path d="M350,300 L105,302" class="e"/><path d="M350,300 L350,86" class="e"/><path d="M350,300 L595,174" class="e"/><path d="M350,300 L595,434" class="e"/><path d="M350,300 L350,506" class="e"/><text x="262" y="226.0" font-size="16" text-anchor="end" class="lb hb">application ⇄</text><text x="262" y="245.2" font-size="16" text-anchor="end" class="lb hb">status, PDFs</text><text x="360" y="160.0" font-size="16" text-anchor="start" class="lb hb">work basket ⇄</text><text x="360" y="179.2" font-size="16" text-anchor="start" class="lb hb">recommendation</text><text x="444" y="266.0" font-size="16" text-anchor="start" class="lb hb">recommended ⇄</text><text x="444" y="285.2" font-size="16" text-anchor="start" class="lb hb">decision</text><text x="398" y="382.0" font-size="16" text-anchor="start" class="lb hb">Work Order ⇄</text><text x="398" y="401.2" font-size="16" text-anchor="start" class="lb hb">invoices</text><text x="362" y="424.0" font-size="16" text-anchor="start" class="lb hb">dashboards</text><circle cx="350" cy="300" r="84" class="n hl"/><text x="350" y="292.2" font-size="26" text-anchor="middle" class="">0</text><text x="350" y="325.5" font-size="26" text-anchor="middle" class="">MyCMP</text><rect x="0" y="268" width="210" height="68" rx="14" class="n"/><text x="105.0" y="308.8" font-size="20" text-anchor="middle" class="" font-weight="700">MS Applicant</text><rect x="245" y="52" width="210" height="68" rx="14" class="n"/><text x="350.0" y="92.8" font-size="20" text-anchor="middle" class="" font-weight="700">Reviewer &amp; ERM</text><rect x="490" y="140" width="210" height="68" rx="14" class="n"/><text x="595.0" y="168.0" font-size="20" text-anchor="middle" class="" font-weight="700">Approval</text><text x="595.0" y="193.6" font-size="20" text-anchor="middle" class="">Committee</text><rect x="490" y="400" width="210" height="68" rx="14" class="n"/><text x="595.0" y="428.0" font-size="20" text-anchor="middle" class="" font-weight="700">ICT Panel</text><text x="595.0" y="453.6" font-size="20" text-anchor="middle" class="">(vendor)</text><rect x="245" y="472" width="210" height="68" rx="14" class="n"/><text x="350.0" y="512.8" font-size="20" text-anchor="middle" class="" font-weight="700">Management</text><text x="750" y="28.0" font-size="21" text-anchor="start" class="gt">Configuration</text><rect x="1002" y="56" width="394" height="484" rx="18" class="grp"/><text x="1199" y="90.0" font-size="18" text-anchor="middle" class="gt">PERKESO data centre</text><rect x="750" y="112" width="200" height="76" rx="14" class="ns"/><text x="850.0" y="146.3" font-size="21" text-anchor="middle" class="" font-weight="700">HQ staff</text><text x="850.0" y="169.2" font-size="17" text-anchor="middle" class="">browser on PC</text><rect x="750" y="262" width="200" height="76" rx="14" class="ns"/><text x="850.0" y="296.3" font-size="21" text-anchor="middle" class="" font-weight="700">Staff at home</text><text x="850.0" y="319.2" font-size="17" text-anchor="middle" class="">laptop</text><rect x="770" y="404" width="160" height="76" rx="14" class="n or"/><text x="850.0" y="438.9" font-size="21" text-anchor="middle" class="" font-weight="700">VPN</text><text x="850.0" y="460.9" font-size="16" text-anchor="middle" class="">apply first</text><rect x="1022" y="112" width="170" height="76" rx="14" class="n or"/><text x="1107.0" y="146.3" font-size="21" text-anchor="middle" class="" font-weight="700">Firewall</text><text x="1107.0" y="169.2" font-size="17" text-anchor="middle" class="">login</text><rect x="1210" y="112" width="176" height="76" rx="14" class="n hl"/><text x="1298.0" y="146.9" font-size="21" text-anchor="middle" class="" font-weight="700">MyCMP app</text><text x="1298.0" y="168.9" font-size="16" text-anchor="middle" class="">virtual machine</text><path class="n db" d="M1218,255 A80.0,15 0 0 1 1378,255 V325 A80.0,15 0 0 1 1218,325 Z"/><path class="n db" d="M1218,255 A80.0,15 0 0 0 1378,255" style="fill:none"/><text x="1298.0" y="304.8" font-size="20" text-anchor="middle" class="" font-weight="700">Database</text><rect x="1022" y="420" width="170" height="70" rx="14" class="n"/><text x="1107.0" y="451.6" font-size="20" text-anchor="middle" class="" font-weight="700">MyCSC</text><text x="1107.0" y="473.2" font-size="16" text-anchor="middle" class="">helpdesk</text><path d="M950,150 L1020,150" class="e" marker-end="url(#ah)"/><text x="985" y="140.0" font-size="16" text-anchor="middle" class="lb">LAN</text><path d="M850,338 L850,402" class="e" marker-end="url(#ah)"/><text x="858" y="376.0" font-size="16" text-anchor="start" class="lb">Internet</text><path d="M930,442 C990,442 1107,300 1107,190" class="e" marker-end="url(#ah)"/><path d="M1192,150 L1208,150" class="e" marker-end="url(#ah)"/><path d="M1298,188 L1298,238" class="e" marker-end="url(#ah)" marker-start="url(#ah)"/><path d="M1240,188 C1220,330 1192,420 1192,445" class="e ed" marker-end="url(#ah)"/><text x="1240" y="400.0" font-size="15" text-anchor="start" class="lb">bug</text><text x="1240" y="418.0" font-size="15" text-anchor="start" class="lb">reports</text></svg></div>
+    <p class="cap"><b>Confirmed:</b> in-house web app on a VM in PERKESO’s data centre, intranet only, VPN for remote work. <b>Assumed:</b> a relational database; specifications were not shared.</p>
+  </div>
+</section>
+
+<style>
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tree .card h3{display:flex;align-items:center;gap:10px}
+.tree .lay{font:700 14px Lexend,sans-serif;color:#fff;background:var(--blue);border-radius:8px;padding:4px 10px}
+.tree .be .lay{background:var(--deep)}
+.tree ul{list-style:none;padding:0;margin:0}
+.tree li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.tree li small{flex:none;font:600 12px Lexend,sans-serif;color:var(--mute)}
+.base{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.base .card{flex:1 1 260px;padding:12px 16px;font-size:15px}
+
+</style>
+<section class="pg" id="p3h" data-ch="3" data-who="Azwa">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Front end &amp; back end</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 528" role="img" aria-label="Front-end screens, back-end services and the database of MyCMP" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1400" height="152" rx="18" class="grp"/><text x="24" y="36" font-size="22" class="hd">FRONT END <tspan class="lb" font-size="18" font-weight="400">· screens users see in the browser</tspan></text><rect x="24" y="54" width="262" height="82" rx="14" class="n"/><text x="155.0" y="89.0" font-size="20" text-anchor="middle" class="">Login &amp;</text><text x="155.0" y="114.6" font-size="20" text-anchor="middle" class="">language</text><rect x="298" y="54" width="262" height="82" rx="14" class="n"/><text x="429.0" y="89.0" font-size="20" text-anchor="middle" class="">MS wizard +</text><text x="429.0" y="114.6" font-size="20" text-anchor="middle" class="">Save Draft</text><rect x="572" y="54" width="262" height="82" rx="14" class="n"/><text x="703.0" y="89.0" font-size="20" text-anchor="middle" class="">Work</text><text x="703.0" y="114.6" font-size="20" text-anchor="middle" class="">Basket</text><rect x="846" y="54" width="262" height="82" rx="14" class="n"/><text x="977.0" y="89.0" font-size="20" text-anchor="middle" class="">Contract &amp;</text><text x="977.0" y="114.6" font-size="20" text-anchor="middle" class="">panel screens</text><rect x="1120" y="54" width="262" height="82" rx="14" class="n"/><text x="1251.0" y="101.8" font-size="20" text-anchor="middle" class="">Dashboards</text><path d="M700,152 L700,184" class="e" marker-end="url(#ah)" marker-start="url(#ah)"/><rect x="0" y="186" width="1400" height="184" rx="18" class="grp gb"/><text x="24" y="222" font-size="22" class="hd">BACK END <tspan class="lb" font-size="18" font-weight="400">· services on the virtual machine (inferred)</tspan></text><rect x="24" y="240" width="217" height="110" rx="14" class="n hl"/><text x="132.5" y="289.3" font-size="19" text-anchor="middle" class="">Login &amp;</text><text x="132.5" y="313.6" font-size="19" text-anchor="middle" class="">role check</text><rect x="251" y="240" width="217" height="110" rx="14" class="n hl"/><text x="359.5" y="289.3" font-size="19" text-anchor="middle" class="">Validation &amp;</text><text x="359.5" y="313.6" font-size="19" text-anchor="middle" class="">duplicate check</text><rect x="478" y="240" width="217" height="110" rx="14" class="n hl"/><text x="586.5" y="289.3" font-size="19" text-anchor="middle" class="">Workflow: route,</text><text x="586.5" y="313.6" font-size="19" text-anchor="middle" class="">query, approve</text><rect x="705" y="240" width="217" height="110" rx="14" class="n hl"/><text x="813.5" y="289.3" font-size="19" text-anchor="middle" class="">Invoice &amp;</text><text x="813.5" y="313.6" font-size="19" text-anchor="middle" class="">payment status</text><rect x="932" y="240" width="217" height="110" rx="14" class="n hl"/><text x="1040.5" y="289.3" font-size="19" text-anchor="middle" class="">PDF</text><text x="1040.5" y="313.6" font-size="19" text-anchor="middle" class="">generator</text><rect x="1159" y="240" width="217" height="110" rx="14" class="n hl"/><text x="1267.5" y="289.3" font-size="19" text-anchor="middle" class="">Watermark &amp;</text><text x="1267.5" y="313.6" font-size="19" text-anchor="middle" class="">audit log</text><path d="M450,370 L450,398" class="e" marker-end="url(#ah)" marker-start="url(#ah)"/><path class="n db" d="M330,415 A120.0,15 0 0 1 570,415 V505 A120.0,15 0 0 1 330,505 Z"/><path class="n db" d="M330,415 A120.0,15 0 0 0 570,415" style="fill:none"/><text x="450.0" y="462.7" font-size="22" text-anchor="middle" class="" font-weight="700">MyCMP</text><text x="450.0" y="488.9" font-size="20" text-anchor="middle" class="">database</text><rect x="700" y="418" width="250" height="86" rx="14" class="n"/><text x="825.0" y="457.6" font-size="22" text-anchor="middle" class="" font-weight="700">MyCSC</text><text x="825.0" y="480.9" font-size="17" text-anchor="middle" class="">bug reports · linked</text><rect x="1010" y="418" width="270" height="86" rx="14" class="n ndash"/><text x="1145.0" y="457.6" font-size="22" text-anchor="middle" class="" font-weight="700">Finance API</text><text x="1145.0" y="480.9" font-size="17" text-anchor="middle" class="">proposed</text><path d="M825,370 L825,416" class="e ed" marker-end="url(#ah)"/><path d="M1145,370 L1145,416" class="e ed" marker-end="url(#ah)"/></svg></div>
+    <p class="cap">PERKESO did not share its architecture, so back-end services are inferred from the screens and the interview.</p>
+  </div>
+</section>
+
+<section class="pg" id="p3i" data-ch="3" data-who="Azwa">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Logical data model</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1380 580" role="img" aria-label="Proposed entity relationship diagram of MyCMP with 12 entities" xmlns="http://www.w3.org/2000/svg"><path d="M280,102.0 C340,102.0 320,81.0 380,81.0" class="e"/><text x="288" y="97.0" font-size="15" text-anchor="start" class="card1">1</text><text x="373" y="76.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M280,311.0 C340,311.0 320,99.0 380,99.0" class="e"/><text x="288" y="306.0" font-size="15" text-anchor="start" class="card1">1</text><text x="373" y="94.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M280,120.0 C340,120.0 320,310.0 380,310.0" class="e"/><text x="288" y="115.0" font-size="15" text-anchor="start" class="card1">1</text><text x="373" y="305.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M280,138.0 C340,138.0 320,502.0 380,502.0" class="e"/><text x="288" y="133.0" font-size="15" text-anchor="start" class="card1">1</text><text x="373" y="497.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M280,329.0 C340,329.0 320,520.0 380,520.0" class="e"/><text x="288" y="324.0" font-size="15" text-anchor="start" class="card1">1</text><text x="373" y="515.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M280,520.0 C340,520.0 320,538.0 380,538.0" class="e"/><text x="288" y="515.0" font-size="15" text-anchor="start" class="card1">1</text><text x="373" y="533.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M650,72.0 C710,72.0 690,50.0 750,50.0" class="e"/><text x="658" y="67.0" font-size="15" text-anchor="start" class="card1">1</text><text x="743" y="45.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M650,90.0 C710,90.0 690,208.0 750,208.0" class="e"/><text x="658" y="85.0" font-size="15" text-anchor="start" class="card1">1</text><text x="743" y="203.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M650,108.0 C710,108.0 690,359.0 750,359.0" class="e"/><text x="658" y="103.0" font-size="15" text-anchor="start" class="card1">1</text><text x="743" y="354.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M650,511.0 C710,511.0 690,377.0 750,377.0" class="e"/><text x="658" y="506.0" font-size="15" text-anchor="start" class="card1">1</text><text x="743" y="372.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M650,529.0 C710,529.0 690,519.0 750,519.0" class="e"/><text x="658" y="524.0" font-size="15" text-anchor="start" class="card1">1</text><text x="743" y="514.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M650,310.0 C710,310.0 690,537.0 750,537.0" class="e"/><text x="658" y="305.0" font-size="15" text-anchor="start" class="card1">1</text><text x="743" y="532.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M1020,368.0 C1080,368.0 1050,368.0 1110,368.0" class="e"/><text x="1028" y="363.0" font-size="15" text-anchor="start" class="card1">1</text><text x="1103" y="363.0" font-size="15" text-anchor="end" class="card1">M</text><path d="M1245.0,418 L1245.0,478" class="e"/><text x="1253.0" y="438.0" font-size="15" text-anchor="start" class="card1">1</text><text x="1253.0" y="472.0" font-size="15" text-anchor="start" class="card1">M</text><rect x="10" y="70" width="270" height="100" rx="12" class="n"/><path d="M10,82 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="145.0" y="98.0" font-size="19" text-anchor="middle" class="w hb2">PANEL</text><text x="145.0" y="134.9" font-size="17" text-anchor="middle" class="m2">company, expiry</text><text x="145.0" y="156.7" font-size="17" text-anchor="middle" class="m2">status</text><rect x="10" y="270" width="270" height="100" rx="12" class="n"/><path d="M10,282 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="145.0" y="298.0" font-size="19" text-anchor="middle" class="w hb2">BUDGET</text><text x="145.0" y="334.9" font-size="17" text-anchor="middle" class="m2">year, allocation</text><text x="145.0" y="356.7" font-size="17" text-anchor="middle" class="m2">act reference</text><rect x="10" y="470" width="270" height="100" rx="12" class="n"/><path d="M10,482 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="145.0" y="498.0" font-size="19" text-anchor="middle" class="w hb2">USER</text><text x="145.0" y="534.9" font-size="17" text-anchor="middle" class="m2">name, division</text><text x="145.0" y="556.7" font-size="17" text-anchor="middle" class="m2">role</text><rect x="380" y="40" width="270" height="100" rx="12" class="n"/><path d="M380,52 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nd"/><text x="515.0" y="68.0" font-size="19" text-anchor="middle" class="w hb2">CONTRACT</text><text x="515.0" y="104.9" font-size="17" text-anchor="middle" class="m2">contract no., value</text><text x="515.0" y="126.7" font-size="17" text-anchor="middle" class="m2">start / end date</text><rect x="380" y="260" width="270" height="100" rx="12" class="n"/><path d="M380,272 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="515.0" y="288.0" font-size="19" text-anchor="middle" class="w hb2">RATE CARD</text><text x="515.0" y="324.9" font-size="17" text-anchor="middle" class="m2">resource role</text><text x="515.0" y="346.7" font-size="17" text-anchor="middle" class="m2">monthly rate</text><rect x="380" y="470" width="270" height="100" rx="12" class="n"/><path d="M380,482 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nd"/><text x="515.0" y="498.0" font-size="19" text-anchor="middle" class="w hb2">MS APPLICATION</text><text x="515.0" y="534.9" font-size="17" text-anchor="middle" class="m2">title, justification</text><text x="515.0" y="556.7" font-size="17" text-anchor="middle" class="m2">status</text><rect x="750" y="0" width="270" height="100" rx="12" class="n"/><path d="M750,12 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="885.0" y="28.0" font-size="19" text-anchor="middle" class="w hb2">SUB-CONTRACT</text><text x="885.0" y="75.8" font-size="17" text-anchor="middle" class="m2">scope, value</text><rect x="750" y="158" width="270" height="100" rx="12" class="n"/><path d="M750,170 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="885.0" y="186.0" font-size="19" text-anchor="middle" class="w hb2">MEETING</text><text x="885.0" y="233.8" font-size="17" text-anchor="middle" class="m2">date, minutes</text><rect x="750" y="318" width="270" height="100" rx="12" class="n"/><path d="M750,330 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nd"/><text x="885.0" y="346.0" font-size="19" text-anchor="middle" class="w hb2">WORK ORDER</text><text x="885.0" y="393.8" font-size="17" text-anchor="middle" class="m2">start / end date</text><rect x="750" y="478" width="270" height="100" rx="12" class="n"/><path d="M750,490 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="885.0" y="506.0" font-size="19" text-anchor="middle" class="w hb2">RESOURCE</text><text x="885.0" y="553.8" font-size="17" text-anchor="middle" class="m2">role, quantity</text><rect x="1110" y="318" width="270" height="100" rx="12" class="n"/><path d="M1110,330 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nd"/><text x="1245.0" y="346.0" font-size="19" text-anchor="middle" class="w hb2">INVOICE</text><text x="1245.0" y="382.9" font-size="17" text-anchor="middle" class="m2">invoice no., amount</text><text x="1245.0" y="404.7" font-size="17" text-anchor="middle" class="m2">payment status</text><rect x="1110" y="478" width="270" height="100" rx="12" class="n"/><path d="M1110,490 a12,12 0 0 1 12,-12 h246 a12,12 0 0 1 12,12 v28 h-270 z" class="nb"/><text x="1245.0" y="506.0" font-size="19" text-anchor="middle" class="w hb2">SUB-INVOICE</text><text x="1245.0" y="553.8" font-size="17" text-anchor="middle" class="m2">period, amount</text></svg></div>
+    <p class="cap">Our proposed ERD, based on observed menus and fields, not PERKESO’s actual design.</p>
+  </div>
+</section>
+
+<!-- ============ CH4 ============ -->
+<section class="pg div" id="ch4" data-ch="4" data-who="Yasmin">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M1440 0 C 1100 200 1300 520 900 900 L1440 900Z" fill="#ffffff14"/><path d="M1440 120 C 1180 300 1380 600 1080 900 L1440 900Z" fill="#ffffff12"/></svg>
+  <div class="in">
+    <div class="num">04</div>
+    <h2>Problems, performance, SWOT &amp; alternatives</h2>
+    <div class="by" data-by="Yasmin"></div>
+    <p class="lst">Problems · Performance · Strengths &amp; weaknesses · Opportunities &amp; threats · Alternatives · Evaluation</p>
+  </div>
+</section>
+
+<style>
+.probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.probs .card{padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.probs .n{width:44px;height:44px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px Lexend,sans-serif}
+.probs p{margin:0 0 6px;font-size:15px}
+.st{font:600 12px Lexend,sans-serif;padding:3px 9px;border-radius:99px;display:inline-block}
+.st.open{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.st.mid{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.st.ok{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+</style>
+<section class="pg" id="p4a" data-ch="4" data-who="Yasmin">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Eight problems identified</h2>
+    <div class="probs" id="probs"></div>
+    <p class="cap">Status is the group’s assessment from the interview (2 December 2026).</p>
+  </div>
+</section>
+
+<style>
+.perf{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.perf .r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) 120px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.3}
+.perf .r b{font-family:Lexend,sans-serif;font-weight:600}
+.meter{display:flex;gap:4px}.meter i{flex:1;height:10px;border-radius:4px;background:var(--sky)}
+.perf .sum{font:600 13px Lexend,sans-serif;text-align:right}
+
+</style>
+<section class="pg" id="p4b" data-ch="4" data-who="Yasmin">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2 id="perfh">Performance</h2>
+    <div class="perf" id="perf"></div>
+  </div>
+</section>
+
+<style>
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.swot .card{border-radius:18px}
+.swot .card h3{display:flex;align-items:center;gap:12px}
+.swot .L{font:800 28px Lexend,sans-serif;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;background:var(--blue)}
+.swot .w .L{background:var(--deep)}
+.swot .o{background:var(--sky)}
+.swot .t2 .L{background:#5b6b9a}
+.swot ul{font-size:15.5px}
+
+</style>
+<section class="pg" id="p4c" data-ch="4" data-who="Yasmin">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>SWOT analysis</h2>
+    <div class="swot">
+      <div class="card"><h3><span class="L">S</span>Strengths</h3><ul class="t"><li>Centralised contract data</li><li>In-house: bugs fixed in minutes</li><li>User-driven improvements</li><li>Clear workflow and accountability</li><li>Role-based security; dashboards</li></ul></div>
+      <div class="card w"><h3><span class="L">W</span>Weaknesses</h3><ul class="t"><li>Records not visible to other users</li><li>No controlled deletion</li><li>Manual checking of non-standard invoices</li><li>No Finance integration</li><li>VPN dependency; pilot maturity</li></ul></div>
+      <div class="card o"><h3><span class="L">O</span>Opportunities</h3><ul class="t"><li>AI-assisted invoice checking</li><li>Finance and budget integration</li><li>Government digitalisation agenda</li><li>Analytics, expiry alerts (only ~25 of 62 contracts active)</li><li>SSO and MFA</li></ul></div>
+      <div class="card t2"><h3><span class="L">T</span>Threats</h3><ul class="t"><li>Cyberattacks</li><li>Loss of key developers</li><li>Policy and rule changes</li><li>Resistance to change</li><li>Vendor dependency</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.alts .card{padding:14px 16px}
+.alts .c{font:800 22px Lexend,sans-serif;color:var(--blue)}
+.alts h3{font-size:17px;margin:2px 0 6px}
+.alts p{font-size:14.5px;margin:0 0 6px;color:var(--mute)}
+</style>
+<section class="pg" id="p4d" data-ch="4" data-who="Yasmin">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Seven alternatives</h2>
+    <div class="alts" id="alts"></div>
+  </div>
+</section>
+
+<style>
+.score{display:grid;gap:10px}
+.score .r{display:grid;grid-template-columns:230px minmax(0,1fr) 60px;gap:14px;align-items:center;font-size:16px}
+.score .r b{font-family:Lexend,sans-serif;font-weight:600}
+.score .bar{height:30px;border-radius:8px}
+.score .bar i{border-radius:8px}
+.score .v{font:800 20px Lexend,sans-serif;color:var(--blue);text-align:right}
+.score .r.best .bar i{background:var(--deep)}
+.score .r.low .bar i{background:#8f9cc4}
+.crit{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+
+</style>
+<section class="pg" id="p4e" data-ch="4" data-who="Yasmin">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>System enhancement scores highest</h2>
+    <p class="lead">Weighted scoring on nine criteria (score out of 100). Replacing or moving MyCMP to the cloud costs too much for a young system that is already improving.</p>
+    <div class="score" id="score" style="margin-top:14px"></div>
+    <div class="crit" id="crit"></div>
+  </div>
+</section>
+
+<!-- ============ CH5 ============ -->
+<section class="pg div" id="ch5" data-ch="5" data-who="Raiyan">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M1440 0 C 1100 200 1300 520 900 900 L1440 900Z" fill="#ffffff14"/><path d="M1440 120 C 1180 300 1380 600 1080 900 L1440 900Z" fill="#ffffff12"/></svg>
+  <div class="in">
+    <div class="num">05</div>
+    <h2>Recommendation &amp; action plan</h2>
+    <div class="by" data-by="Raiyan"></div>
+    <p class="lst">Phased recommendation · AI invoice checking · Action plan · Risks · KPIs</p>
+  </div>
+</section>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.ph .c{width:330px;height:330px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:44px;margin:0 auto}
+.ph .c:nth-child(2){background:var(--deep)}.ph .c:nth-child(3){background:#4f6fd6}
+.ph h3{color:#fff;font-size:24px}
+.ph .c span{font:600 13px Lexend,sans-serif;opacity:.85;display:block;margin-bottom:6px}
+.ph p{font-size:15.5px;margin:6px 0 0;line-height:1.4}
+
+</style>
+<section class="pg" id="p5a" data-ch="5" data-who="Raiyan">
+  <div class="tab"></div><div class="who"></div><div class="dots a" style="top:110px;right:5%"></div>
+  <div class="in">
+    <h2>A phased plan for 2027</h2>
+    <p class="lead">Combine A1, A4, A3, A2 and A7. Fix the data first, because linking an inaccurate system to Finance would only spread errors.</p>
+    <div class="ph" style="margin-top:18px">
+      <div class="c"><div><span>Phase 1</span><h3>Stabilise</h3><p>A1 + A4: fix the visibility bug, controlled corrections with audit trail, UAT and training.</p></div></div>
+      <div class="c"><div><span>Phase 2</span><h3>Secure &amp; standardise</h3><p>A3 + A7 (part 1): MFA, simpler VPN process, one mandatory e-invoice template for all panels.</p></div></div>
+      <div class="c"><div><span>Phase 3</span><h3>Integrate &amp; automate</h3><p>A2 + A7 (part 2): Finance API, then pilot AI invoice checking with human review.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ai{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.ai div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.ai div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:800;font-size:20px}
+.ai b{font:700 13px Lexend,sans-serif;color:var(--blue);display:block;margin-bottom:4px}
+.ai p{font-size:14.5px;margin:0}
+.ai .h{background:var(--sky);border:2px solid var(--blue)}
+
+</style>
+<section class="pg" id="p5b" data-ch="5" data-who="Raiyan">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>AI-assisted invoice checking</h2>
+    <div class="fig" style="margin-top:6px"><svg class="dg" viewBox="0 0 1400 486" role="img" aria-label="AI-assisted invoice checking flow with a final human decision" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="155" width="214" height="130" rx="14" class="n gr"/><text x="113.0" y="204.1" font-size="21" text-anchor="middle" class="" font-weight="700">1 · Panel submits</text><text x="113.0" y="228.0" font-size="18" text-anchor="middle" class="">standard</text><text x="113.0" y="251.1" font-size="18" text-anchor="middle" class="">e-invoice</text><rect x="256" y="155" width="224" height="130" rx="14" class="n ai"/><text x="368.0" y="204.1" font-size="21" text-anchor="middle" class="" font-weight="700">2 · AI reads</text><text x="368.0" y="228.0" font-size="18" text-anchor="middle" class="">WO no., period,</text><text x="368.0" y="251.1" font-size="18" text-anchor="middle" class="">rate, amount</text><rect x="516" y="125" width="270" height="190" rx="14" class="n ai"/><text x="651.0" y="181.1" font-size="21" text-anchor="middle" class="" font-weight="700">3 · AI cross-checks</text><text x="651.0" y="205.0" font-size="18" text-anchor="middle" class="">work order</text><text x="651.0" y="228.0" font-size="18" text-anchor="middle" class="">rate card</text><text x="651.0" y="251.1" font-size="18" text-anchor="middle" class="">contract balance</text><text x="651.0" y="274.1" font-size="18" text-anchor="middle" class="">budget, past invoices</text><path d="M820,220 l78,-64 l78,64 l-78,64 z" class="n hl"/><text x="898" y="227.1" font-size="21" text-anchor="middle" class="" font-weight="700">Match?</text><rect x="1010" y="30" width="224" height="96" rx="14" class="n gr"/><text x="1122.0" y="73.9" font-size="20" text-anchor="middle" class="" font-weight="700">✓ Marked checked</text><text x="1122.0" y="96.6" font-size="17" text-anchor="middle" class="">in ERM Work Basket</text><rect x="1010" y="314" width="224" height="96" rx="14" class="n or"/><text x="1122.0" y="357.9" font-size="20" text-anchor="middle" class="" font-weight="700">⚑ Flagged</text><text x="1122.0" y="380.6" font-size="17" text-anchor="middle" class="">with a reason</text><rect x="1262" y="145" width="134" height="150" rx="14" class="nd"/><text x="1329.0" y="196.1" font-size="20" text-anchor="middle" class="w" font-weight="700">4 · Officer</text><text x="1329.0" y="217.8" font-size="16" text-anchor="middle" class="w">decides</text><text x="1329.0" y="238.2" font-size="16" text-anchor="middle" class="w">accept → pay</text><text x="1329.0" y="258.7" font-size="16" text-anchor="middle" class="w">or return</text><path d="M220,220 L254,220" class="e" marker-end="url(#ah)"/><path d="M480,220 L514,220" class="e" marker-end="url(#ah)"/><path d="M786,220 L818,220" class="e" marker-end="url(#ah)"/><path d="M898,156 C898,78 940,78 1008,78" class="e" marker-end="url(#ah)"/><text x="884" y="108.0" font-size="17" text-anchor="end" class="lb">yes</text><path d="M898,284 C898,362 940,362 1008,362" class="e" marker-end="url(#ah)"/><text x="884" y="346.0" font-size="17" text-anchor="end" class="lb">no</text><path d="M1234,78 C1260,78 1300,90 1329,143" class="e" marker-end="url(#ah)"/><path d="M1234,362 C1270,362 1340,350 1350,297" class="e" marker-end="url(#ah)"/><path d="M1310,295 L1310,448 L113,448 L113,287" class="e ed" marker-end="url(#ah)"/><text x="700" y="474.0" font-size="17" text-anchor="middle" class="lb">returned to the panel for correction</text></svg></div>
+    <p class="cap">Suggested by the interviewee. Run on-premise; follows PDPA, the National AI Governance &amp; Ethics guidelines (MOSTI, 2024) and the public-sector AI guideline (JDN, 2025).</p>
+  </div>
+</section>
+
+<style>
+.gantt{display:grid;gap:6px;font-size:14.5px}
+.gantt .r{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:12px;align-items:center}
+.gantt .lane{position:relative;height:28px;background:repeating-linear-gradient(90deg,var(--sky) 0 1px,transparent 1px calc(100%/12));border-radius:6px}
+.gantt .lane i{position:absolute;top:4px;bottom:4px;border-radius:6px;background:var(--blue)}
+.gantt .lane em{position:absolute;top:50%;transform:translateY(-50%);font:700 11px Lexend,sans-serif;color:#fff;font-style:normal;padding-left:8px;white-space:nowrap}
+.gantt .hd .lane{background:none;height:auto;display:grid;grid-template-columns:repeat(12,1fr);font:600 12px Lexend,sans-serif;color:var(--mute)}
+.gantt .who2{font-size:12.5px;color:var(--mute)}
+
+</style>
+<section class="pg" id="p5c" data-ch="5" data-who="Raiyan">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in">
+    <h2>Action plan</h2>
+    <div class="gantt" id="gantt"></div>
+    <p class="cap" style="margin-top:10px">Milestones: M1 stable pilot (Mar) · M2 users trained (May) · M3 standard invoices (Jun) · M4 Finance integrated (Oct) · M5 AI checking live (Nov)</p>
+  </div>
+</section>
+
+<style>
+.rk{display:grid;gap:8px}
+.rk .r{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.rk .r small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.kpi .card{padding:12px 14px}
+.kpi .t1{font:800 19px Lexend,sans-serif;color:var(--blue);line-height:1.15}
+.kpi p{font-size:13.5px;margin:4px 0 0;color:var(--mute)}
+</style>
+<section class="pg" id="p5d" data-ch="5" data-who="Raiyan">
+  <div class="tab"></div><div class="who"></div>
+  <div class="in grid g2" style="align-items:start">
+    <div><h2 style="font-size:40px">Risks &amp; mitigation</h2><div class="rk" id="risk"></div></div>
+    <div><h2 style="font-size:40px">How we measure success</h2><div class="kpi" id="kpi"></div></div>
+  </div>
+</section>
+
+<!-- ============ CH6 ============ -->
+<section class="pg div" id="ch6" data-ch="6" data-who="All members">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M1440 0 C 1100 200 1300 520 900 900 L1440 900Z" fill="#ffffff14"/><path d="M1440 120 C 1180 300 1380 600 1080 900 L1440 900Z" fill="#ffffff12"/></svg>
+  <div class="in">
+    <div class="num">06</div>
+    <h2>Conclusion</h2>
+    <div class="by" data-by="All members"></div>
+  </div>
+</section>
+
+<style>
+.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.con .card b{font:700 14px Lexend,sans-serif;color:var(--blue);display:block;margin-bottom:6px}
+.con p{font-size:15.5px;margin:0}
+.lesson{margin-top:18px;background:var(--blue);color:#fff;border-radius:18px;padding:22px 26px;font:600 23px/1.35 Lexend,sans-serif}
+</style>
+<section class="pg" id="p6a" data-ch="6" data-who="All members">
+  <div class="tab"></div><div class="who"></div><div class="dots a" style="top:110px;right:5%"></div>
+  <div class="in">
+    <h2>What we found</h2>
+    <div class="con">
+      <div class="card"><b>Environment</b><p>PERKESO handles sensitive personal, financial and operational data across many divisions.</p></div>
+      <div class="card"><b>Classification</b><p>MyCMP and MyCSC are TPS with MIS and collaboration features; eBooking is office automation.</p></div>
+      <div class="card"><b>MyCMP</b><p>Grew from a contract register into one platform for contracts, panels, work orders and invoices.</p></div>
+      <div class="card"><b>Way forward</b><p>Stabilise and train, secure and standardise, then integrate with Finance and pilot AI checking by end-2027.</p></div>
+    </div>
+    <div class="lesson">An information system is more than software: its value comes from accurate data, clear procedures, trained people and links to other systems.</div>
+  </div>
+</section>
+
+<!-- ============ THANK YOU ============ -->
+<style>
+#thanks{background:linear-gradient(120deg,var(--bg) 45%,var(--bg2))}
+#thanks h2{font-size:86px;font-weight:800;text-transform:uppercase}
+#thanks .ring{max-width:360px;padding:14%;margin-inline:auto}
+#thanks .ring img{object-fit:contain}
+</style>
+<section class="pg" id="thanks" data-ch="End" style="padding-bottom:150px">
+  <div class="tab"></div>
+  <svg class="sw" viewBox="0 0 1440 900" preserveAspectRatio="none" style="inset:0;width:100%;height:100%"><path d="M0 0 C 380 120 520 -40 1000 0Z" fill="var(--sky)"/><path d="M0 820 C 420 720 760 1000 1440 740 L1440 900 L0 900Z" fill="var(--blue)"/><path d="M0 860 C 520 780 860 1010 1440 830 L1440 900 L0 900Z" fill="var(--deep)"/></svg>
+  <div class="in split">
+    <div>
+      <h2>Thank you for your attention</h2>
+      <p class="lead">Questions and answers. We thank PERKESO, especially Puan Norhelda Heliani binti Mohd Saad of the Strategy and Transformation Division, for her time.</p>
+      <span class="pill" style="margin-top:12px">Q &amp; A</span>
+      <p class="cap" style="margin-top:14px">IMS552 Information Systems Management · Faculty of Information Science, UiTM Puncak Perdana</p>
+    </div>
+    <div class="ring"><img src="img/logo.png" alt="PERKESO logo"></div>
+  </div>
+</section>
+
+</div></main>
+<nav class="dock"><span class="brand"><img src="img/logo.png" alt="">MyCMP · PERKESO</span><div class="chs" id="chs"></div><button id="prev" aria-label="Previous slide">←</button><span class="count" id="count">1 / 1</span><button id="next" aria-label="Next slide">→</button><button id="pres" class="pres" aria-label="Present in full screen (F)" title="Present (F)">⛶ Present</button></nav>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const team=[
+ {nick:'Asma',name:'Asma Aina binti Juraime',id:'2024804792',part:'Chapter 2 · Organisation background & IS environment'},
+ {nick:'Amer',name:'Amer Rezza bin Armein',id:'2024224356',part:'Chapter 3 (part 1) · Background, modules, roles, workflow'},
+ {nick:'Azwa',name:'Nur Azwa binti Abdul Aziz',id:'2024665854',part:'Chapter 3 (part 2) · Components, activities, configuration, ERD'},
+ {nick:'Yasmin',name:'Puteri Nuryasmin Farhana binti Megat Mohd Zulkarnain',id:'2024402302',part:'Chapter 4 · Problems, performance, SWOT, alternatives'},
+ {nick:'Raiyan',name:'Ahmad Raiyan Iman bin Azwan',id:'2024413898',part:'Chapter 5 · Recommendation & action plan'}];
+$('#members').innerHTML=team.map(m=>`<div class="card mem"><h3>${esc(m.name)}</h3><div class="id">${m.id}</div><div class="kl" style="margin:0">${esc(m.part.split(' · ')[1])}</div></div>`).join('');
+document.querySelectorAll('[data-by]').forEach(e=>{const n=e.dataset.by;const m=team.find(t=>t.nick===n);e.textContent=`Presented by ${m?m.name:n}`});
+
+const sens=[['Medical data',100,'Very high'],['Customer data',80,'High'],['Transaction data',80,'High'],['Financial data',80,'High'],['Contract & supplier',65,'Medium–High'],['Employee data',65,'Medium–High'],['ICT helpdesk data',50,'Medium'],['Room bookings',25,'Low']];
+$('#sens').innerHTML=sens.map(s=>`<div class="r"><span>${s[0]}</span><div><div class="bar"><i style="width:${s[1]}%"></i></div></div></div>`).join('')+'<p class="cap" style="margin:4px 0 0">Bar length = sensitivity, from Low to Very high.</p>';
+
+const cls=[['MyCMP','TPS','MIS dashboards; contract and resource management'],['MyCSC','TPS','IT service-management ticketing; collaboration with vendors'],['eBooking','OAS','Office automation with booking records'],['ASSIST Portal','TPS','CRM self-service channel (e-government, G2B)'],['PRIHATIN App','TPS','Mobile CRM channel'],['MYFutureJobs','DSS','AI job matching; labour-market knowledge']];
+if($('#cls'))$('#cls').innerHTML=cls.map(c=>`<div class="r"><b>${c[0]}</b><span class="ty">${c[1]}</span><span>${c[2]}</span></div>`).join('');
+
+const roles=[['Work Basket',1,1,1],['Kontrak module',1,0,1],['MS Dashboard, Panel, Sumber',0,'applicant',1],['Permohonan MS & Pelanjutan',0,1,1],['MS Admin',0,0,1],['Review & query all applications',0,0,1],['Recommend to Approval Committee',0,0,1]];
+const tick=v=>v===1?'<span class="yes">✓</span>':v===0?'<span class="no">–</span>':'<span class="yes">✓</span> <small>applicant</small>';
+$('#roles').innerHTML='<tr><th>Function</th><th>Contract user</th><th>MS applicant</th><th>ERM unit</th></tr>'+roles.map(r=>`<tr><td>${esc(r[0])}</td><td>${tick(r[1])}</td><td>${tick(r[2])}</td><td>${tick(r[3])}</td></tr>`).join('');
+
+const flow=[['Application','5-step wizard, Save Draft'],['Recommendation','Reviewer & ERM check; queries'],['Approval','Approval Committee decides',1],['Work order','Issued to the ICT panel'],['Implementation','Panel supplies the resource'],['Claim','Invoice and sub-invoices'],['Payment','Status recorded; dashboard updated']];
+$('#flow').innerHTML=flow.map((f,i)=>`<div class="${f[2]?'hi':''}"><b>${i+1}</b><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const comp=[['People','~20 users: MS applicants, reviewers, ERM unit, Approval Committee, management, in-house developers, ICT panels.'],['Procedures','MS application, queries, ERM recommendation, committee approval, work orders, renewals, claims, VPN for WFH.'],['Data & database','Contracts, sub-contracts, meetings, budgets, panels, resources, rate cards, applications, drafts, invoices.'],['Hardware','Staff PCs and laptops; application and database on a VM in PERKESO’s data centre.'],['Software','In-house web app in a browser; Jodit editor; PDF generation; language selector.'],['Network & security','Intranet only, VPN, PERKESO login, role-based menus, separation of duties, screen watermark.']];
+if($('#comp'))$('#comp').innerHTML=comp.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+
+const fe=[['Login & language selector','Observed'],['MS application wizard + Save Draft','Observed'],['Work Basket','Observed'],['Contract, panel & resource screens','Observed'],['Contract & MS dashboards','Interview']];
+const be=[['Authentication & role-based access','Interview'],['Validation, duplicate check & copy','Interview'],['Workflow engine (route, query, recommend)','Inferred'],['Invoice & payment status service','Interview'],['PDF document generator','Interview'],['Watermark & audit logging','Inferred']];
+const li=a=>a.map(x=>`<li><span>${esc(x[0])}</span><small>${x[1]}</small></li>`).join('');
+if($('#fe')){$('#fe').innerHTML=li(fe);$('#be').innerHTML=li(be)}
+
+const probs=[['P1','Some records don’t show to other users when queried.','Under observation','mid'],['P2','Records shown wrongly can’t be deleted by users.','Unresolved','open'],['P3','No link to the finance or budget system; budget figures are fixed.','Proposed for future','mid'],['P4','Intranet only; staff must apply for a VPN to work from home.','Existing design','mid'],['P5','Still in pilot; usability depends on applicant feedback.','Ongoing','mid'],['P6','Data could be lost before submission.','Resolved: Save Draft','ok'],['P7','Duplicate contract records could be created.','Resolved: duplicate check','ok'],['P8','Panel invoices come in different formats and are checked by hand.','Open: interviewee suggestion','open']];
+$('#probs').innerHTML=probs.map(p=>`<div class="card"><div class="n">${p[0]}</div><div><p>${p[1]}</p><span class="st ${p[3]}">${p[2]}</span></div></div>`).join('');
+
+const perf=[['Reliability','Moderate','Bugs fixed in minutes, but some records not visible'],['Availability','Moderate','Intranet; remote users need VPN'],['Usability','Good','Wizard, Save Draft and dashboards'],['Response time','Good','No slowness reported'],['Security','Good','Intranet, roles, watermark, review before approval'],['Flexibility','Good','In-house team changes quickly'],['Scalability','Good','Grew to meetings, budgets, MS; VM can grow'],['Data accuracy','Needs improvement','Visibility and deletion issues remain'],['User satisfaction','Moderate','Pilot; feedback still collected'],['Cost-effectiveness','Good','In-house; no licence fees reported'],['Contribution to objectives','Good','Supports governance and digitalisation']];
+const lv={'Good':3,'Moderate':2,'Needs improvement':1};const col={3:'var(--good)',2:'var(--warn)',1:'var(--bad)'};
+$('#perf').innerHTML=perf.map(p=>{const n=lv[p[1]];return `<div class="r"><span><b>${p[0]}</b><br><small style="color:var(--mute)">${p[2]}</small></span><div class="meter">${[1,2,3].map(i=>`<i style="${i<=n?'background:'+col[n]:''}"></i>`).join('')}</div><span class="sum" style="color:${col[n]}">${p[1]}</span></div>`}).join('');
+const good=perf.filter(p=>p[1]==='Good').length;
+$('#perfh').textContent=`Good on ${good} of ${perf.length} criteria; data accuracy is the weak spot`;
+
+const alts=[['A1','System enhancement','Fix the visibility bug; controlled corrections with approval and audit trail.','P1, P2'],['A2','System integration','Finance/budget API so payments update automatically.','P3'],['A3','Secure remote access','SSO with MFA; easier VPN or secure gateway.','P4'],['A4','Training & feedback','Guides, short videos, sessions, super-users, in-system feedback.','P5'],['A5','System replacement','Commercial contract-lifecycle or ERP procurement module.','P1–P5'],['A6','Cloud migration','Move to a government-approved cloud.','P4'],['A7','Standard invoice + AI checking','One e-invoice template; AI cross-checks and flags for review.','P8, P3']];
+$('#alts').innerHTML=alts.map(a=>`<div class="card"><span class="c">${a[0]}</span><h3>${a[1]}</h3><p>${a[2]}</p><span class="chip">Solves ${a[3]}</span></div>`).join('');
+
+const sc=[['A1','System enhancement',96],['A4','Training & feedback',86],['A7','Standard invoice + AI checking',76],['A2','System integration',73],['A3','Secure remote access',71],['A6','Cloud migration',56],['A5','System replacement',48]];
+$('#score').innerHTML=sc.map((s,i)=>`<div class="r ${i===0?'best':''} ${i>4?'low':''}"><span><b>${s[0]}</b> ${s[1]}</span><div class="bar"><i style="width:${s[2]}%"></i></div><span class="v">${s[2]}</span></div>`).join('');
+const crit=[['Cost',15],['Technical feasibility',15],['Operational impact',15],['User acceptance',15],['Implementation time',10],['Security',10],['Alignment',10],['Legal & ethical',5],['Scalability',5]];
+$('#crit').innerHTML='<span class="cap" style="margin:0 6px 0 0">Weights:</span>'+crit.map(c=>`<span class="chip">${c[0]} ${c[1]}%</span>`).join('');
+
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const g=[['Fix visibility bug; controlled correction','ICT developers',1,3],['Structured UAT; feedback form','BST & ICT',2,4],['User guide, videos, training','BST & HR',4,5],['MFA, VPN review, audit logs','ICT security',4,7],['Standard e-invoice template','ERM unit & ICT',4,6],['Finance API','ICT & Finance',6,10],['AI invoice checking pilot','ICT & ERM unit',8,11],['Full roll-out & review','BST, ICT, mgmt',11,12]];
+$('#gantt').innerHTML=`<div class="r hd"><span></span><div class="lane">${M.map(m=>`<span>${m}</span>`).join('')}</div></div>`+g.map((x,i)=>`<div class="r"><span><b>${i+1}.</b> ${x[0]}<br><span class="who2">${x[1]}</span></span><div class="lane"><i style="left:${(x[2]-1)/12*100}%;width:${(x[3]-x[2]+1)/12*100}%;${i>=4?'background:var(--deep)':''}"></i></div></div>`).join('')+`<div class="r"><span></span><span class="cap" style="margin:0">2027</span></div>`;
+
+const risk=[['Limited developer capacity','Prioritise the bug fix; document code','Medium / High'],['Low UAT and training turnout','Short sessions, super-users, management support','Medium / Medium'],['Data errors spread to Finance','Integrate only after the fix; phased go-live','Low / High'],['Security gaps in new interfaces','Security review and penetration test','Low / High'],['AI flags wrong invoices','Advisory mode; ERM decides; tune on past invoices','Medium / Medium'],['Invoice data leaks via AI','Run on-premise; PDPA and AI guidelines','Low / High']];
+$('#risk').innerHTML=risk.map(r=>`<div class="r"><span><b>${r[0]}</b><small>${r[1]}</small></span><span class="chip" style="align-self:center;text-align:center">${r[2]}</span></div>`).join('')+'<p class="cap">Chips show likelihood / impact.</p>';
+const kpi=[['0','Repeated data-visibility incidents after M1'],['100%','Corrections logged with audit trail'],['All ~20','Users trained by M2'],['100%','Panel invoices in standard format after M3'],['−50%','Time to check one invoice after M5'],['−20%','Time from application to approval'],['0','Budget mismatches with Finance'],['≥ 4/5','User satisfaction']];
+$('#kpi').innerHTML=kpi.map(k=>`<div class="card"><div class="t1">${k[0]}</div><p>${k[1]}</p></div>`).join('');
+
+/* slides: one at a time, scaled to fit */
+const pgs=[...document.querySelectorAll('.pg')];const N=pgs.length;
+pgs.forEach((p,i)=>{const t=p.querySelector('.tab');if(t)t.textContent=`PAGE ${i+1} OF ${N}`;const w=p.querySelector('.who');if(w)w.textContent=`Chapter ${p.dataset.ch} · ${p.dataset.who}`});
+const chs=[['cover','Cover',''],['team','Team',''],['ch1','1 Intro','All'],['ch2','2 Background','Asma'],['ch3','3 MyCMP','Amer · Azwa'],['ch4','4 Analysis','Yasmin'],['ch5','5 Plan','Raiyan'],['ch6','6 Conclusion','All'],['thanks','Q&A','']];
+$('#chs').innerHTML=chs.map(c=>`<a href="#${c[0]}" data-c="${c[0]}">${c[1]}${c[2]?` <span>· ${c[2]}</span>`:''}</a>`).join('');
+const chOf=p=>{const c=p.dataset.ch;return c==='Cover'?'cover':c==='Team'?'team':c==='End'?'thanks':'ch'+c};
+const stage=$('#stage'),view=$('#view');
+pgs.forEach(p=>{if(p.id!=='cover'&&p.id!=='thanks'&&!p.classList.contains('div'))p.classList.add('fill')});
+const fit2=()=>{const vw=view.clientWidth,vh=view.clientHeight;if(!vw||!vh)return;let H=740,W=H*vw/vh;if(W<1180){W=1180;H=W*vh/vw}const s=vw/W;stage.style.width=W+'px';stage.style.height=H+'px';stage.style.transform=`scale(${s})`;if(cur>=0)shrink(pgs[cur])};
+const shrink=p=>{const inn=p.querySelector('.in');if(!inn)return;inn.style.transform='';const aH=stage.clientHeight-84-40;
+ if(!p.classList.contains('fill')){const h=inn.scrollHeight;if(h>aH)inn.style.transform=`scale(${aH/h})`;return}
+ const aW=stage.clientWidth-160;const fits=k=>{inn.style.width=(aW/k)+'px';return inn.offsetHeight*k<=aH};
+ let lo=.8,hi=1.6,dx=0;if(fits(hi))lo=hi;else if(!fits(lo)){let done=0;for(const k of [1.3,1.2,1.1,1,.9]){const fw=w=>{inn.style.width=w+'px';return inn.offsetHeight*k<=aH};let a=aW*.62/k,z=aW/k;if(!fw(a))continue;for(let n=0;n<8;n++){const m=(a+z)/2;if(fw(m))a=m;else z=m}inn.style.width=a+'px';lo=k;dx=(aW-a*k)/2;done=1;break}
+  if(!done){inn.style.width=aW+'px';lo=Math.min(1,aH/inn.offsetHeight);dx=(aW-aW*lo)/2}}else for(let n=0;n<8;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+ if(!dx)inn.style.width=(aW/lo)+'px';const dy=Math.max(0,(aH-inn.offsetHeight*lo)/2);inn.style.transform=`translate(${dx}px,${dy}px) scale(${lo})`;inn.dataset.k=lo.toFixed(2)};
+let cur=-1;
+const vr=new ResizeObserver(fit2);vr.observe(view);
+const show=(i,push)=>{i=Math.max(0,Math.min(N-1,i));if(i===cur)return;pgs.forEach((p,k)=>p.classList.toggle('on',k===i));cur=i;shrink(pgs[i]);
+ $('#count').textContent=`${i+1} / ${N}`;const c=chOf(pgs[i]);document.querySelectorAll('.chs a').forEach(a=>{const on=a.dataset.c===c;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+ if(push!==false&&location.hash!=='#'+pgs[i].id)history.replaceState(null,'','#'+pgs[i].id)};
+const fromHash=()=>{const id=location.hash.slice(1);const i=pgs.findIndex(p=>p.id===id);show(i<0?0:i,false)};
+addEventListener('hashchange',fromHash);
+$('#next').addEventListener('click',()=>show(cur+1));$('#prev').addEventListener('click',()=>show(cur-1));
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight','ArrowDown','PageDown'].includes(k)||(k===' '&&!e.shiftKey)){e.preventDefault();show(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)||(k===' '&&e.shiftKey)){e.preventDefault();show(cur-1)}else if(k==='Home'){e.preventDefault();show(0)}else if(k==='End'){e.preventDefault();show(N-1)}});
+let tx=null;view.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});view.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));tx=null});
+fit2();fromHash();
+
+const pres=$('#pres');let peekT,idleT;
+const setPres=on=>{document.body.classList.toggle('present',on);pres.textContent=on?'✕ Exit':'⛶ Present';pres.setAttribute('aria-label',on?'Exit presentation (Esc)':'Present in full screen (F)');if(!on)document.body.classList.remove('peek','idle')};
+const enter=()=>{setPres(true);const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen({navigationUI:'hide'}).catch(()=>{})};
+const leave=()=>{setPres(false);if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})};
+pres.addEventListener('click',()=>document.body.classList.contains('present')?leave():enter());
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present'))setPres(false)});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='f'||e.key==='F'){e.preventDefault();document.body.classList.contains('present')?leave():enter()}else if(e.key==='Escape'&&document.body.classList.contains('present'))leave()});
+addEventListener('mousemove',e=>{if(!document.body.classList.contains('present'))return;document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500);if(e.clientY>innerHeight-90){document.body.classList.add('peek');clearTimeout(peekT);peekT=setTimeout(()=>document.body.classList.remove('peek'),2500)}});
+view.addEventListener('click',e=>{if(!document.body.classList.contains('present')||e.target.closest('a,button'))return;e.clientX<innerWidth*0.3?show(cur-1):show(cur+1)});
+}
+</script>
+</body>
+</html>

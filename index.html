@@ -439,6 +439,8 @@ ul.t{margin:0;padding-left:1.1em}ul.t li{margin:.25em 0}
 .flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;position:relative}
 .flow div b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:var(--blue);color:#fff;font:700 17px Lexend,sans-serif}
 .flow h3{font-size:16px;margin-bottom:6px}
+#p3d>.in{container-type:inline-size}
+@container (max-width:1180px){.flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
 .flow p{font-size:13.5px;color:var(--mute);margin:0}
 .flow .hi{border:2px solid var(--blue);background:var(--sky)}
 .loop{margin-top:16px;display:flex;gap:12px;align-items:center;background:var(--card);border:2px dashed var(--blue);border-radius:14px;padding:12px 16px;font-size:16px}
@@ -649,7 +651,7 @@ ul.t{margin:0;padding-left:1.1em}ul.t li{margin:.25em 0}
 
 <style>
 .ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-.ph .c{width:330px;height:330px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:44px;margin:0 auto}
+.ph .c{width:min(330px,100%);aspect-ratio:1;height:auto;overflow:hidden;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;padding:44px;margin:0 auto}
 .ph .c:nth-child(2){background:var(--deep)}.ph .c:nth-child(3){background:#4f6fd6}
 .ph h3{color:#fff;font-size:24px}
 .ph .c span{font:600 13px Lexend,sans-serif;opacity:.85;display:block;margin-bottom:6px}
@@ -849,8 +851,8 @@ pgs.forEach(p=>{if(p.id!=='cover'&&p.id!=='thanks'&&!p.classList.contains('div')
 const fit2=()=>{const vw=view.clientWidth,vh=view.clientHeight;if(!vw||!vh)return;let H=740,W=H*vw/vh;if(W<1180){W=1180;H=W*vh/vw}const s=vw/W;stage.style.width=W+'px';stage.style.height=H+'px';stage.style.transform=`scale(${s})`;if(cur>=0)shrink(pgs[cur])};
 const shrink=p=>{const inn=p.querySelector('.in');if(!inn)return;inn.style.transform='';const aH=stage.clientHeight-84-40;
  if(!p.classList.contains('fill')){const h=inn.scrollHeight;if(h>aH)inn.style.transform=`scale(${aH/h})`;return}
- const aW=stage.clientWidth-160;const fits=k=>{inn.style.width=(aW/k)+'px';return inn.offsetHeight*k<=aH};
- let lo=.8,hi=1.6,dx=0;if(fits(hi))lo=hi;else if(!fits(lo)){let done=0;for(const k of [1.3,1.2,1.1,1,.9]){const fw=w=>{inn.style.width=w+'px';return inn.offsetHeight*k<=aH};let a=aW*.62/k,z=aW/k;if(!fw(a))continue;for(let n=0;n<8;n++){const m=(a+z)/2;if(fw(m))a=m;else z=m}inn.style.width=a+'px';lo=k;dx=(aW-a*k)/2;done=1;break}
+ const aW=stage.clientWidth-160;const ovf=()=>{for(const el of inn.querySelectorAll('*')){if(el.closest('svg')||el.querySelector('.ring'))continue;const cw=el.clientWidth,ch=el.clientHeight;if(cw&&el.scrollWidth>cw+2&&getComputedStyle(el).overflowX==='visible')return true;if(ch&&el.classList.contains('c')&&el.scrollHeight>ch+2)return true}return false};const fits=k=>{inn.style.width=(aW/k)+'px';return inn.offsetHeight*k<=aH&&!ovf()};
+ let lo=.8,hi=1.6,dx=0;if(fits(hi))lo=hi;else if(!fits(lo)){let done=0;for(const k of [1.3,1.2,1.1,1,.9]){const fw=w=>{inn.style.width=w+'px';return inn.offsetHeight*k<=aH&&!ovf()};let a=aW*.62/k,z=aW/k;if(!fw(a))continue;for(let n=0;n<8;n++){const m=(a+z)/2;if(fw(m))a=m;else z=m}inn.style.width=a+'px';lo=k;dx=(aW-a*k)/2;done=1;break}
   if(!done){inn.style.width=aW+'px';lo=Math.min(1,aH/inn.offsetHeight);dx=(aW-aW*lo)/2}}else for(let n=0;n<8;n++){const m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
  if(!dx)inn.style.width=(aW/lo)+'px';const dy=Math.max(0,(aH-inn.offsetHeight*lo)/2);inn.style.transform=`translate(${dx}px,${dy}px) scale(${lo})`;inn.dataset.k=lo.toFixed(2)};
 let cur=-1;
